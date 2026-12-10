@@ -14,6 +14,7 @@ import { browseHref } from '../core/browse.js';
 import { genesIn, matchingRegion, tissueList, tissueN } from '../core/locusfig.js';
 import { chromosomeBrowser } from '../core/locusbrowser.js';
 import { proteinCompare } from '../core/protalign.js';
+import { bothInBrowser } from '../core/sitelinks.js';
 import { loadArrayStatus, statusName, STATUS_ORDER } from '../core/relationship.js';
 import { paperTau, paperTop, ageBinName } from '../core/paper.js';
 
@@ -199,6 +200,10 @@ export async function arrayView(aid) {
   // the members (top) and their OWN alleles (bottom) are highlighted; other tandem arrays on
   // the other haplotype are drawn but not marked, because nothing links them to this one.
   const pad = Math.max(15000, (to - from) * 0.6);
+  // One genome-browser link per haplotype; the other side is placed once its alleles (or the
+  // matching region) are known, and is left out where it cannot be placed.
+  const own = { hap, chr, start: from, end: to, label: `${hapLabel(hap)} ${chr}` };
+  const browserBoth = bothInBrowser([own]);
   const figHolder = el('div', { 'data-arr-locus': '' }, el('p', { class: 'muted' }, 'Drawing the locus…'));
   const linkBox = el('div', { class: 'lb-linkbox', 'data-arr-linked': '' }, el('p', { class: 'muted' }, 'Finding the matching array…'));
   (async () => {
@@ -246,6 +251,13 @@ export async function arrayView(aid) {
     } else {
       lines.push(el('p', {}, `No member and no gene within 300 kb has an allele on ${otherL}, so the matching region cannot be placed.`));
     }
+    const onOther = alleles.filter((o) => o.chr === otherChr);
+    const otherSide = onOther.length
+      ? { hap: other, chr: otherChr, start: Math.min(...onOther.map((o) => o.start)),
+        end: Math.max(...onOther.map((o) => o.end)) }
+      : region ? { hap: other, chr: region.chr, start: region.from, end: region.to } : null;
+    if (otherSide) otherSide.label = `${hapLabel(other)} ${otherSide.chr}`;
+    browserBoth.update([own, otherSide]);
     const outline = st ? new Set(st.og) : new Set();
     linkBox.replaceChildren(...lines);
     figHolder.replaceChildren(await chromosomeBrowser({
@@ -293,6 +305,7 @@ export async function arrayView(aid) {
       saveBtn,
       el('a', { class: 'btn ghost', href: browseHref({ hap, chr, tandem: 'yes' }) }, `Tandem genes on ${chr} in Browse`),
       el('a', { class: 'btn ghost', href: '#/arrays' }, 'All arrays')),
+    browserBoth,
     el('div', { class: 'card' },
       el('h2', {}, `This array on both haplotypes`, el('span', { class: 'tag' }, `n = ${genes.length} members`)),
       linkBox,

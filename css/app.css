@@ -785,3 +785,18 @@ table.data.pt-table th.num { text-align: right; }
 .protcmp-mode .btn[aria-pressed="true"] { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--panel); }
 .protcmp-pre { max-height: 420px; }
 .protcmp-sum { margin: 0 0 8px; font-size: 15px; }
+
+/* Links to the companion sites (genome browser, BLAST). The Tools menu gives each a one-line
+   description under its name; the Sequences card carries them as a row of buttons, with the
+   region request's two flank lengths beside its button. */
+.tools-panel { min-width: 260px; max-width: min(340px, calc(100vw - 32px)); }
+.navmenu-panel.tools-panel a { display: block; }
+.tools-panel .tool-name { display: block; font-weight: 600; }
+.tools-panel .tool-what { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-3); line-height: 1.35; white-space: normal; }
+.site-out-row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 12px 0 4px; }
+.site-out-region { display: inline-flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.site-out-region label { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.site-out-num { width: 6.5em; font: inherit; font-size: 13px; padding: 4px 6px;
+  border: 1px solid var(--line-2); border-radius: 5px; background: var(--panel); color: var(--ink); }
+.site-out { font-size: 13.5px; margin: 6px 0 12px; }
+.site-out-lead { color: var(--ink-2); }

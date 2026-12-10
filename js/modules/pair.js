@@ -20,6 +20,7 @@ import { linkHub, brush, baselineSel, designGrid } from '../core/designmap.js';
 import { svgEl, genesIn, tileRecord, matchingRegion, tissueList, tissueN } from '../core/locusfig.js';
 import { chromosomeBrowser } from '../core/locusbrowser.js';
 import { proteinCompare } from '../core/protalign.js';
+import { bothInBrowser } from '../core/sitelinks.js';
 
 const pct = (x) => `${(x * 100).toFixed(0)}%`;
 // Three significant figures: a dS from one gene pair does not carry four decimals of meaning.
@@ -343,6 +344,8 @@ export async function pairView(id) {
     el('p', { class: 'sub' },
       el('span', { class: 'mono' }, a.id), ' · ', el('span', { class: 'mono' }, b.id),
       ', a 1:1 syntenic pair between the two phased haplotypes of clone INRA 717-1B4.'),
+    bothInBrowser([a, b].map((g) => ({ hap: g.hap, chr: g.chr, start: g.start, end: g.end,
+      label: `${hapLabel(g.hap)} ${g.id}` }))),
     ks && ks.ks != null && ks.ks > SALICOID_MEDIAN_DS
       ? el('div', { class: 'warn', 'data-pair-diverged': '' },
           el('strong', {}, 'Possible paralog mis-pairing. '),

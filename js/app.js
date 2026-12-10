@@ -4,6 +4,7 @@ import { getGene, loadManifest, hapLabel, loadExprStudies,
          loadExprSamples, searchGenesRanked, loadFacets, facetRow, arrayAlleles, dataVersion,
          normalizeQuery, loadContrasts, loadExprVector, loadSequences, loadDescIndex, loadGeneIndex } from './core/data.js';
 import { fastaRecord, downloadText } from './core/fasta.js';
+import { geneBrowserHref, outLink, toolsMenu } from './core/sitelinks.js';
 import { paperExpr, paperHighest, lsgStatus, qcBanner, isQcFlagged, releaseLine, CONTACT, REPO_URL } from './core/paper.js';
 import { glossaryView } from './modules/glossary.js';
 import { changesView } from './modules/changes.js';
@@ -732,6 +733,7 @@ function geneHeader(g, kb) {
       el('a', { class: 'btn', href: `#/pair/${g.id}` }, g.allele && g.allele.id ? 'Compare alleles' : 'Allele pair'),
       el('a', { class: 'btn', href: `#/map/${g.hap}/${g.chr}` }, 'Genome map'),
       el('a', { class: 'btn', href: browseHref({ hap: g.hap, chr: g.chr }) }, `Browse ${g.chr}`),
+      outLink(geneBrowserHref(g), 'View in genome browser', { class: 'btn', 'data-gene-browser': '' }),
       faBtn, copyBtn, dlBtn));
 }
 
@@ -1149,6 +1151,8 @@ route(/^\/study\/(\d+)$/, async (idStr, navigation) => {
     document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
     nav.append(menu);
   }
+  // The two companion sites (BLAST, genome browser) sit together under one tab.
+  nav.append(toolsMenu());
 
   // Any module with an overview that is NOT in the list above still gets its own tab rather
   // than silently disappearing from the site when someone adds one.
