@@ -1,0 +1,38 @@
+name: Problem with a gene page
+description: Something on a gene page looks wrong, is missing, or is hard to understand.
+title: "[gene ID] "
+labels: ["gene page"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to tell us. The link on each gene page fills in the gene, the page address and the data version for you.
+  - type: input
+    id: gene
+    attributes:
+      label: Gene ID
+      placeholder: PtXaTreH.01G000100
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      placeholder: https://tsailabbioinformatics.github.io/717-gene-hub/#/gene/PtXaTreH.01G000100
+  - type: input
+    id: version
+    attributes:
+      label: Data version
+      description: Shown at the bottom of every page.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What looks wrong?
+      description: Which card or number, what you expected, and (if you have one) a reference or your own observation.
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: How to reach you (optional)
+      description: Only if you would like a reply outside this issue.

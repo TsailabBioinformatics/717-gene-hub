@@ -30,9 +30,10 @@ import orthologs from '../modules/orthologs.js';
 import coexpr from '../modules/coexpr.js';
 import plant from '../modules/plant.js';
 import synblock from '../modules/synblock.js';
+import pathways from '../modules/pathways.js';
 
 export const MODULES = [annotation, sequence, transcripts, locus, mirror, scrubber, promoter, synteny, orthologs, phylostrat,
-  duplayers, duplication, copies, dupheatmap, protein, expression, plant, coexpr, synblock, about];
+  duplayers, duplication, copies, dupheatmap, protein, expression, plant, coexpr, synblock, pathways, about];
 export const byId = (id) => MODULES.find((m) => m.id === id);
 
 // ---------------------------------------------------------------------------------------
@@ -63,7 +64,7 @@ export const GENE_SECTIONS = [
     modules: ['expression', 'plant', 'scrubber', 'coexpr'],
     blurb: 'Where this gene is on, across 652 RNA-seq samples.' },
   { id: 'predicted', label: 'Predicted & indirect',
-    modules: ['promoter', 'protein', 'phylostrat'],
+    modules: ['promoter', 'protein', 'pathways', 'phylostrat'],
     blurb: 'Weaker evidence, and last for that reason: motif and structure calls are '
       + 'predictions, the chromatin is measured in P. trichocarpa and transferred here, and a '
       + 'phylostratigraphic rank is a property of the database it was searched against.' },
@@ -122,6 +123,7 @@ export const CARD_EVIDENCE = {
   promoter: [3, 'predicted'],
   chromatin: [2, 'measured in P. trichocarpa'],
   protein: [3, 'predicted'],
+  pathways: [3, 'by homology'],                // KEGG KO / EC numbers from the annotation release
   phylostrat: [3, 'database-dependent'],
 };
 

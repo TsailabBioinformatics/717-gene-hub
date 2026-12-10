@@ -1,0 +1,110 @@
+{
+ "checked": "2026-12-10",
+ "base": "https://chenhsieh.github.io/717-genome-browser/",
+ "parts_found": true,
+ "posted": 8,
+ "files": [
+  {
+   "hap": "HAP1",
+   "kind": "genome",
+   "label": "Genome sequence (FASTA)",
+   "what": "assembly v5.0, bgzip-compressed; each haplotype comes as two files, which together hold every chromosome and scaffold",
+   "part": 1,
+   "first": "Chr01",
+   "last": "Chr08",
+   "n_sequences": 8,
+   "bases": 202109918,
+   "name": "HAP1.part1.fa.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/data/genome/HAP1.part1.fa.gz",
+   "bytes": 57875789,
+   "sha256": "0a00111deb96ef59d8e55fbf6ea1493052e3a261d9f9cf4161e3355f5e2dccf8"
+  },
+  {
+   "hap": "HAP1",
+   "kind": "genome",
+   "label": "Genome sequence (FASTA)",
+   "what": "assembly v5.0, bgzip-compressed; each haplotype comes as two files, which together hold every chromosome and scaffold",
+   "part": 2,
+   "first": "Chr09",
+   "last": "scaffold_163",
+   "n_sequences": 29,
+   "bases": 192168020,
+   "name": "HAP1.part2.fa.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/data/genome/HAP1.part2.fa.gz",
+   "bytes": 51704919,
+   "sha256": "cdac90b24d63f6ac2e7f888e2e6fffc5836024bc2f9dd882a07a95f3c7402462"
+  },
+  {
+   "hap": "HAP1",
+   "kind": "genes",
+   "label": "Gene models (GFF3)",
+   "what": "every gene, transcript, exon and coding segment of annotation v5.1, all transcripts of each gene",
+   "name": "HAP1.genes.gff3.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/data/tracks/HAP1.genes.gff3.gz",
+   "bytes": 11261648,
+   "sha256": "eb81f14c94540e64a8716bf4ba3bc476cea67f649c8f9e3fd8c7790dfa8db85d"
+  },
+  {
+   "hap": "HAP1",
+   "kind": "repeats",
+   "label": "Repeats (GFF3)",
+   "what": "the repeat annotation of assembly v5.0",
+   "name": "HAP1.repeats.gff3.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/data/tracks/HAP1.repeats.gff3.gz",
+   "bytes": 7716290,
+   "sha256": "3f03943094214bc6caf4ba9d1d89ece9a3b5a52114ea01dd1d76548e09bb4fe0"
+  },
+  {
+   "hap": "HAP2",
+   "kind": "genome",
+   "label": "Genome sequence (FASTA)",
+   "what": "assembly v5.0, bgzip-compressed; each haplotype comes as two files, which together hold every chromosome and scaffold",
+   "part": 1,
+   "first": "Chr01",
+   "last": "Chr08",
+   "n_sequences": 8,
+   "bases": 207282845,
+   "name": "HAP2.part1.fa.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/data/genome/HAP2.part1.fa.gz",
+   "bytes": 58428661,
+   "sha256": "a5217416656122b8fb17d204c75aef1edeb2f9a590b13d8148a38396990ec482"
+  },
+  {
+   "hap": "HAP2",
+   "kind": "genome",
+   "label": "Genome sequence (FASTA)",
+   "what": "assembly v5.0, bgzip-compressed; each haplotype comes as two files, which together hold every chromosome and scaffold",
+   "part": 2,
+   "first": "Chr09",
+   "last": "scaffold_58",
+   "n_sequences": 13,
+   "bases": 195281205,
+   "name": "HAP2.part2.fa.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/data/genome/HAP2.part2.fa.gz",
+   "bytes": 52435990,
+   "sha256": "421cdc111e3749fb2488aa1ff813bb72569c07dc13987bbd25f8df5b4e45b795"
+  },
+  {
+   "hap": "HAP2",
+   "kind": "genes",
+   "label": "Gene models (GFF3)",
+   "what": "every gene, transcript, exon and coding segment of annotation v5.1, all transcripts of each gene",
+   "name": "HAP2.genes.gff3.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/data/tracks/HAP2.genes.gff3.gz",
+   "bytes": 11326819,
+   "sha256": "9fd63e9c52f70b99ef4c0db9ac898cbe881f56c5fef8daeb9dedff45d7f1c6ff"
+  },
+  {
+   "hap": "HAP2",
+   "kind": "repeats",
+   "label": "Repeats (GFF3)",
+   "what": "the repeat annotation of assembly v5.0",
+   "name": "HAP2.repeats.gff3.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/data/tracks/HAP2.repeats.gff3.gz",
+   "bytes": 7667224,
+   "sha256": "2b8a8f5840911df4c3e6cb1ac32f789b34a00ae473bb4bc2530f2e21794b6202"
+  }
+ ],
+ "citation": "Zhou R, Jenkins JW, Zeng Y, Shu S, Jang H, Harding SA, Williams M, Plott C, Barry KW, Koriabine M, Amirebrahimi M, Talag J, Rajasekar S, Grimwood J, Schmitz RJ, Dawe RK, Schmutz J, Tsai CJ (2023). Haplotype-resolved genome assembly of Populus tremula \u00d7 P. alba reveals aspen-specific megabase satellite DNA. The Plant Journal 116(4): 1003-1017.",
+ "citation_doi": "10.1111/tpj.16454"
+}

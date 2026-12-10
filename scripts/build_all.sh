@@ -83,6 +83,9 @@ STAGES=(
   "sapelo2|build_enrichment.py|build_annotation.py|gene-to-term tables for gene-list enrichment (GO both haplotypes; Pfam, PANTHER, KOG HAP1 only)"
   "sapelo2|build_coexpr.py|build_expression.py,build_annotation.py,patch_syntelog_categories.py,patch_duplicate_partners.py|co-expression neighbours, top 50 per gene (one process here; a job array on the cluster)"
   "repo|build_families.py|build_annotation.py,build_duplication.py,patch_wgd_pairs.py,patch_duplicate_partners.py|descent-family index"
+  "repo|build_kegg.py|build_data.py|KEGG numbers and pathway links per gene (sources from make_kegg_source.py)"
+  "repo|build_old_ids.py|patch_dissertation_layer.py|earlier gene IDs for search: 717 v3.1/v4.1 and older P. trichocarpa names"
+  "repo|build_genome_files.py|build_data.py|size and SHA-256 of the whole-genome downloads on the genome-browser site"
   "any|build_facets.py|build_families.py|facet index (MUST be last)"
 )
 
@@ -92,7 +95,7 @@ STAGES=(
 # scripts/check_stages.py and is checked before every build:
 #   make_chromatin_source.py, make_copy_search_source.py, make_dissertation_layer_source.py,
 #   make_duplicate_coexpr_source.py, make_gene_model_source.py, make_kaks_source.py,
-#   make_founder_source.py, make_karyotype_source.py, make_peptide_detail_source.py,
+#   make_founder_source.py, make_karyotype_source.py, make_kegg_source.py, make_old_ids_source.py, make_peptide_detail_source.py,
 #   make_pool_frozen_source.py,
 #   make_proteomics_v2_source.py, make_structure_source.py, make_td_pair_ks_source.py,
 #   make_wgd_combined_call_source.py, make_wgd_pairs_source.py.

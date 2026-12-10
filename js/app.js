@@ -8,6 +8,7 @@ import { paperExpr, paperHighest, lsgStatus, qcBanner, isQcFlagged, releaseLine,
 import { glossaryView } from './modules/glossary.js';
 import { changesView } from './modules/changes.js';
 import { downloadsView } from './modules/downloads.js';
+import { dataAccessView } from './modules/dataaccess.js';
 import { linkHub, brush } from './core/designmap.js';
 import { designOf, designDrawing, contrastList, studyContrasts, sampleSelection } from './core/studydesign.js';
 import { FACTOR_LABEL, sampleTissue } from './core/studydesigns.js';
@@ -28,6 +29,7 @@ import { statusView } from './modules/status.js';
 import { copiesView } from './modules/copies.js';
 import { arrayView, arraysIndexView } from './modules/arrays.js';
 import { listView } from './modules/genelist.js';
+import { reportProblemHref } from './core/feedback.js';
 
 const view = () => document.getElementById('view');
 const mountView = (node, navigation) => {
@@ -739,7 +741,10 @@ function geneHeader(g, kb) {
       el('a', { class: 'btn', href: `#/pair/${g.id}` }, g.allele && g.allele.id ? 'Compare alleles' : 'Allele pair'),
       el('a', { class: 'btn', href: `#/map/${g.hap}/${g.chr}` }, 'Genome map'),
       el('a', { class: 'btn', href: browseHref({ hap: g.hap, chr: g.chr }) }, `Browse ${g.chr}`),
-      faBtn, copyBtn, dlBtn));
+      faBtn, copyBtn, dlBtn,
+      el('a', { class: 'btn', href: reportProblemHref(g.id, dataVersion()), target: '_blank', rel: 'noopener',
+        'data-report-problem': '', title: 'Opens a new issue on the public repository, with this gene and page filled in' },
+        'Report a problem')));
 }
 
 route(/^\/gene\/(.+)$/, async (rawId, navigation) => {
@@ -935,6 +940,14 @@ route(/^\/downloads$/, async (navigation) => {
   const { setView, loading } = scopedView(navigation);
   loading('Loading the file list\u2026');
   setView(await downloadsView(await loadManifest()));
+  markNav();
+});
+
+// #/data-access -- the static files as a read-only interface for scripts.
+route(/^\/data-access$/, async (navigation) => {
+  const { setView, loading } = scopedView(navigation);
+  loading('Loading\u2026');
+  setView(await dataAccessView(await loadManifest()));
   markNav();
 });
 
@@ -1204,6 +1217,7 @@ route(/^\/study\/(\d+)$/, async (idStr, navigation) => {
         releaseLine(man),
         ' · ', el('a', { href: '#/downloads' }, 'downloads'),
         ' · ', el('a', { href: '#/glossary' }, 'glossary'),
+        ' · ', el('a', { href: '#/data-access' }, 'data access'),
         ' · ', el('a', { href: `mailto:${CONTACT}?subject=717%20Gene%20Hub` }, 'contact / report a problem'),
         ' · ', el('a', { href: REPO_URL, target: '_blank', rel: 'noopener' }, 'repository'),
         ' · ', el('a', { href: '#/module/about' }, 'about')));

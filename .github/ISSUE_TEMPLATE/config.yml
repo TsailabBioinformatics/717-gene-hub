@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions about the data or the analysis
+    url: https://tsailabbioinformatics.github.io/717-gene-hub/#/module/about
+    about: The contact address is on the About page.

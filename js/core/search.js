@@ -13,7 +13,7 @@
 // that a filter over 63,960 genes reads the small index, not the shards -- extended here
 // so a broad query (which could match thousands) never reads more shards than one page.
 import { el, clear, fmt } from './dom.js';
-import { loadFacets, facetRow, loadGeneIndex, getGene, searchGenesRanked } from './data.js';
+import { loadFacets, facetRow, loadGeneIndex, getGene, searchGenesRanked, loadOldIdMeta } from './data.js';
 
 const PAGE = 40;
 
@@ -22,6 +22,7 @@ export function whyLabel(w) {
   if (!w) return null;
   const fuzzy = w.kind === 'fuzzy' ? ' (closest spelling)' : '';
   if (w.label) return w.label;
+  if (w.field === 'earlier ID') return `${w.token} is ${w.note}`;
   if (w.field === 'Arabidopsis gene name, by homology') return `${w.token.toUpperCase()}: Arabidopsis gene name, by homology${fuzzy}`;
   if (['Arabidopsis locus', 'P. trichocarpa ortholog', 'gene name', 'domain accession', 'gene ID'].includes(w.field)) {
     return `${w.field}: ${w.token}${fuzzy}`;
@@ -79,11 +80,35 @@ export async function searchResultsView(query) {
     if (i != null) rowOf.set(id, facetRow(facets, i));
   }
 
-  sub.replaceChildren(`Comparing matches for `, el('span', { class: 'mono' }, `"${query}"`), '.',
+  // replaceChildren() would print a null as the text "null", so the unused notes are dropped.
+  sub.replaceChildren(...[`Comparing matches for `, el('span', { class: 'mono' }, `"${query}"`), '.',
     corrected.length ? el('span', { class: 'muted' }, ` Close spellings used: ${corrected.map(([w, x]) => `${w} → ${x}`).join(', ')}.`) : null,
     partial ? el('span', { class: 'muted' }, missing.length
       ? ` No gene matches every word (not found anywhere: ${missing.join(', ')}); genes matching the others are listed.`
-      : ' No single gene matches every word; genes are listed by how many of the words they match.') : null);
+      : ' No single gene matches every word; genes are listed by how many of the words they match.') : null,
+  ].filter((x) => x != null));
+  // A match through an earlier gene ID says how that ID was tied to this gene.
+  if ([...whyOf.values()].some((w) => w && w.field === 'earlier ID')) {
+    const meta = await loadOldIdMeta().catch(() => null);
+    if (meta) {
+      root.insertBefore(el('div', { class: 'card', 'data-oldid-method': '', style: 'font-size:13px' },
+        el('h2', {}, 'How earlier IDs are matched'),
+        el('p', { style: 'margin:0 0 6px' }, 'No table linking the earlier 717 annotations (v3.1 and v4.1) to v5.1 was published, '
+          + 'so the hub matched each earlier gene by its protein (the longest transcript) and its place on the chromosome:'),
+        el('ul', { style: 'margin:0 0 6px;padding-left:18px' },
+          el('li', {}, el('strong', {}, 'identical protein: '), 'the same protein sequence on the same chromosome. '
+            + 'Where neighboring copies share one protein, the copy at the same place is chosen, or the copies are paired in chromosome order; '
+            + 'if the old and new copy numbers differ, the ID is not linked.'),
+          el('li', {}, el('strong', {}, 'best reciprocal protein match: '), 'each is the other\u2019s single best protein match, on the same chromosome; the proteins differ.'),
+          el('li', {}, el('strong', {}, 'same place on the chromosome: '), 'v4.1 only, on chromosomes that did not change between the two assemblies: '
+            + 'the proteins differ and are not each other\u2019s best match, but the two genes sit at the same coordinates, '
+            + 'or overlap by at least half their length on the same strand and no other gene does.')),
+        el('p', { class: 'muted', style: 'margin:0 0 6px' }, 'On those unchanged v4.1 chromosomes the place is decided first and the label says what the proteins show.'),
+        el('p', { class: 'muted', style: 'margin:0' }, 'An earlier ID that meets none of these is not linked. ',
+          `${meta.earlier_ids.toLocaleString('en-US')} earlier IDs lead to ${meta.hub_genes_reached.toLocaleString('en-US')} genes. `
+          + 'Older P. trichocarpa names are translated with Phytozome\u2019s own synonym table, then to this hub\u2019s orthologs.')), card);
+    }
+  }
   clear(statRow).append(
     el('div', { class: 'stat' }, el('div', { class: 'n' }, fmt(total)),
       el('div', { class: 'l' }, total === 1 ? 'match' : 'matches')));
@@ -103,7 +128,7 @@ export async function searchResultsView(query) {
       ? rowsTable(slice, rowOf, ann, whyOf)
       : el('p', { class: 'muted', style: 'padding:14px 0' },
           `No gene matches "${query}". Search takes a 717 gene ID (a transcript suffix such as .1 is ignored), a P. trichocarpa ID, `
-          + `an Arabidopsis locus or gene name (matched through each gene's best Arabidopsis hit), a Pfam or PANTHER accession or name, `
+          + `an earlier 717 gene ID (annotation v3.1 or v4.1), an Arabidopsis locus or gene name (matched through each gene's best Arabidopsis hit), a Pfam or PANTHER accession or name, `
           + `or words from a description; every word must match, and close spellings are tried.`));
 
     clear(pager);
