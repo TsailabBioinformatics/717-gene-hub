@@ -1395,6 +1395,42 @@ for (const gid of ['PtXaAlbH.02G097300', 'PtXaTreH.12G041900']) {
   await mp.close();
 }
 
+// Gene lists: a co-expression card sends its genes to #/list, which resolves them, draws the
+// table and runs an enrichment whose rows carry counts; a pasted mix of ID kinds resolves and
+// unknown IDs are reported by name.
+{
+  const lp = await browser.newPage({ viewport: { width: 1180, height: 900 } });
+  const lerrs = [];
+  lp.on('pageerror', (e) => lerrs.push(e.message));
+  lp.on('console', (m) => { if (m.type() === 'error') lerrs.push('console: ' + m.text()); });
+  await lp.goto(base + '/#/gene/PtXaTreH.05G120200');
+  await lp.waitForSelector('[data-card="coexpr"] [data-coexpr-table]', { timeout: 30000 });
+  const nNb = await lp.locator('[data-coexpr-table] tbody tr').count();
+  const caveat = await lp.locator('[data-coexpr-caveat]').innerText();
+  await lp.click('[data-coexpr-send]');
+  await lp.waitForSelector('[data-list-table] tbody tr', { timeout: 30000 });
+  const nList = await lp.locator('[data-list-table] tbody tr').count();
+  await lp.click('[data-enrich-run]');
+  await lp.waitForSelector('[data-enrich-summary]', { timeout: 30000 });
+  const summary = await lp.locator('[data-enrich-summary]').innerText();
+  await lp.check('[data-enrich-all]');
+  const firstRow = await lp.locator('.gl-enrich tbody tr').first().innerText().catch(() => '');
+  await lp.goto(base + '/#/list');
+  await lp.waitForSelector('[data-list-input]');
+  await lp.fill('[data-list-input]', 'ptxaalbh.05g122300.1 Potri.010G150700 AT1G20440 NOTAGENE');
+  await lp.click('[data-list-go]');
+  await lp.waitForSelector('[data-list-table] tbody tr');
+  const missing = await lp.locator('[data-list-missing]').innerText();
+  const ok = !lerrs.length && nNb === 10 && /median r is/.test(caveat) && nList === 51
+    && /terms were tested/.test(summary) && /\d+ \/ \d+/.test(firstRow)
+    && missing.includes('NOTAGENE') && missing.includes('Not found: 1');
+  if (!ok) failures++;
+  console.log(`\n### genelist:coexpr-to-list-enrichment  ${ok ? 'OK' : 'FAIL'}`);
+  console.log(`   ${nNb} neighbours shown, ${nList} list rows; ${summary.slice(0, 120)}`);
+  if (lerrs.length) console.log('   errors: ' + lerrs.slice(0, 3).join(' | '));
+  await lp.close();
+}
+
 // The header carried ten flat tabs in MODULES import order and wrapped to three rows on a
 // phone. It is now four ways-in, one grouped "Layers" tab, and About last. The thing that
 // must not regress is REACHABILITY: grouping is only acceptable if every destination is still
@@ -1419,7 +1455,7 @@ for (const gid of ['PtXaAlbH.02G097300', 'PtXaTreH.12G041900']) {
   });
 
   // every module that publishes an overview must be reachable from the header, grouped or not
-  const wantHrefs = ['#/', '#/browse', '#/map', '#/karyotype', '#/module/duplication',
+  const wantHrefs = ['#/', '#/browse', '#/list', '#/map', '#/karyotype', '#/module/duplication',
     '#/module/synteny', '#/module/expression', '#/module/protein', '#/module/phylostrat',
     '#/module/about', '#/glossary', '#/downloads'];
   const reachable = wantHrefs.every((w) => h.hrefs.includes(w));
@@ -1436,7 +1472,7 @@ for (const gid of ['PtXaAlbH.02G097300', 'PtXaTreH.12G041900']) {
   }));
 
   const ok = !herrs.length && reachable && h.closedAtLoad
-    && h.visible.length === 8 && h.visible[0] === 'Home'
+    && h.visible.length === 9 && h.visible[0] === 'Home'
     && h.visible.includes('Glossary') && h.visible.includes('Downloads')
     && h.visible[h.visible.length - 1] === 'About'
     && h.inMenu.length === 5 && h.inMenu[0] === 'Duplication'

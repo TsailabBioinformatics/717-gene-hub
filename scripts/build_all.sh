@@ -79,6 +79,8 @@ STAGES=(
   "repo|patch_read_counts.py|build_expression.py|sequencing depth and layout the upstream metadata leaves blank (studies 26, 30; from SRA)"
   "onedrive|build_locus.py|build_data.py,patch_dissertation_layer.py|locus tiles + genome map"
   "repo|patch_map_overlays.py|build_locus.py,patch_lsg_pool.py,patch_proteomics_v2.py,patch_kaks.py,patch_chromatin.py|genome-map overlays from current shards"
+  "sapelo2|build_enrichment.py|build_annotation.py|gene-to-term tables for gene-list enrichment (GO both haplotypes; Pfam, PANTHER, KOG HAP1 only)"
+  "sapelo2|build_coexpr.py|build_expression.py,build_annotation.py,patch_syntelog_categories.py,patch_duplicate_partners.py|co-expression neighbours, top 50 per gene (one process here; a job array on the cluster)"
   "repo|build_families.py|build_annotation.py,build_duplication.py,patch_wgd_pairs.py,patch_duplicate_partners.py|descent-family index"
   "any|build_facets.py|build_families.py|facet index (MUST be last)"
 )

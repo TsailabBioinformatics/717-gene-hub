@@ -26,6 +26,7 @@ import { familyView } from './modules/family.js';
 import { statusView } from './modules/status.js';
 import { copiesView } from './modules/copies.js';
 import { arrayView, arraysIndexView } from './modules/arrays.js';
+import { listView } from './modules/genelist.js';
 
 const view = () => document.getElementById('view');
 const mountView = (node, navigation) => {
@@ -224,6 +225,7 @@ route(/^\/$/, async (navigation) => {
   // Where to go next, as places rather than as the module list: each tile is a page.
   const EXPLORE = [
     ['#/browse', 'Browse', 'Filter every gene across every data type; export or save the set.'],
+    ['#/list', 'Gene list', 'Paste a list of IDs; get a table, sequences and enriched terms.'],
     ['#/map', 'Genome map', 'Both haplotypes chromosome by chromosome, down to single genes.'],
     ['#/karyotype', 'Ancestral karyotype', 'Each gene placed on the ancestral eudicot karyotype.'],
     ['#/module/expression', 'Expression', `${fmt(e.n_samples)} samples from ${e.n_studies} curated studies.`],
@@ -930,6 +932,15 @@ route(/^\/browse$/, async (navigation) => {
   const { setView, loading } = scopedView(navigation);
   loading('Loading the gene index…');
   setView(await browseView(navigation));
+  markNav();
+});
+
+// #/list -- paste a gene list: what it resolved to, chosen columns, exports, enrichment.
+// #/list?ids=a,b,c arrives with the list filled in (the co-expression card sends its genes here).
+route(/^\/list$/, async (navigation) => {
+  const { setView, loading } = scopedView(navigation);
+  loading('Loading the gene index\u2026');
+  setView(await listView(navigation));
   markNav();
 });
 

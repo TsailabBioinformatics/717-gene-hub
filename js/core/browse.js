@@ -6,8 +6,8 @@
 // not be a filter anyone waits for.
 import { CATEGORY, CATEGORY_ORDER } from './relationship.js';
 import { el, clear, fmt } from './dom.js';
-import { loadFacets, facetRow, loadGeneIndex, loadDescIndex, getGene, loadSequences, dataVersion } from './data.js';
-import { KINDS, fastaRecord } from './fasta.js';
+import { loadFacets, facetRow, loadGeneIndex, loadDescIndex, getGene, dataVersion } from './data.js';
+import { KINDS, FASTA_MAX, fastaForIds, fastaFileName } from './fasta.js';
 import { query, setQuery } from './router.js';
 import { onDispose } from './lifecycle.js';
 import {
@@ -725,7 +725,6 @@ export async function browseView(navigation) {
   // FASTA for the current selection: protein, CDS, transcript or genomic span, from the annotation
   // release's own sequences (data/seq). One small range read per gene, so the cap is generous.
   const actStatus = el('p', { class: 'muted bz-actstatus', role: 'status', 'aria-live': 'polite', 'data-browse-action-status': '' });
-  const FASTA_MAX = 2000;
   const kindSel = el('select', { 'aria-label': 'Which sequence', 'data-browse-fasta-kind': '' },
     ...KINDS.map(([k, name]) => el('option', { value: k }, name)));
   const faBtn = el('button', { type: 'button', class: 'btn', 'data-browse-fasta': '' }, 'FASTA');
@@ -738,26 +737,11 @@ export async function browseView(navigation) {
       return;
     }
     faBtn.disabled = true;
-    const out = new Map(); const missing = [];
-    let done = 0;
-    const queue = [...ids];
-    const worker = async () => {
-      while (queue.length) {
-        const id = queue.shift();
-        try {
-          const g = await getGene(id);
-          const sq = g ? await loadSequences(g) : null;
-          if (sq) out.set(id, fastaRecord(g, kind, sq[kind])); else missing.push(id);
-        } catch { missing.push(id); }
-        done += 1;
-        faBtn.textContent = `Fetching ${done}/${ids.length}…`;
-      }
-    };
-    await Promise.all(Array.from({ length: 8 }, worker));
-    const text = ids.filter((id) => out.has(id)).map((id) => out.get(id)).join('')
-      + (missing.length ? `; no sequence for ${missing.length} gene(s): ${missing.join(' ')}\n` : '');
-    download(`717genehub_selection_${out.size}_${name.toLowerCase()}.${kind === 'p' ? 'faa' : 'fna'}`, text, 'text/plain;charset=utf-8');
-    actStatus.textContent = (`Downloaded ${fmt(out.size)} ${kind === 'c' ? 'CDS' : name.toLowerCase()} sequences`
+    const { text, n, missing } = await fastaForIds(ids, kind, (done, total) => {
+      faBtn.textContent = `Fetching ${done}/${total}…`;
+    });
+    download(fastaFileName('717genehub_selection', n, kind), text, 'text/plain;charset=utf-8');
+    actStatus.textContent = (`Downloaded ${fmt(n)} ${kind === 'c' ? 'CDS' : name.toLowerCase()} sequences`
       + (missing.length ? `; ${fmt(missing.length)} could not be fetched and are listed at the end of the file.` : '.'));
     faBtn.textContent = 'FASTA';
     faBtn.disabled = false;
