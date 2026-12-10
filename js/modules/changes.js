@@ -4,8 +4,17 @@
 import { el } from '../core/dom.js';
 
 const RELEASES = [
-  ['0.22.1', '2026-10-17', 'Study labels, read counts and expression statistics', [
+  ['0.23.0', '2026-12-10', 'Transcripts, orthologs, gene lists and links to BLAST and the genome browser', [
+    'Every gene page draws and lists all of the gene\u2019s transcripts, with their exons, coding part and lengths, a FASTA download, and a link to each transcript\u2019s region sequence. Search also accepts a transcript ID.',
+    'An Orthologs card lists each gene\u2019s orthologs in ten other species, found through conserved gene order across the 12-genome panel and through gene trees. Search accepts gene IDs from those species, such as Potri or AT IDs. Descent group and tandem array pages can align the members\u2019 proteins and draw a gene tree, right on the page.',
+    'A new Gene list page takes up to 5,000 gene IDs, lets you choose the columns, exports a table or FASTA, and tests the list for enriched GO terms (both haplotypes) and Pfam, PANTHER and KOG terms (HAP1 only).',
+    'A Co-expressed genes card lists the 50 genes whose expression across the 652 samples follows each gene\u2019s most closely, and can send them to the Gene list page.',
+    'The Expression section shows a drawing of a poplar coloured by where the gene is expressed. Under the locus view, a card shows the syntenic block around the gene in the other haplotype and the panel genomes, and a new dot plot page compares HAP1 with HAP2 and the 717 genome with P. trichocarpa.',
+    'Downloads lists the genome and annotation files, with checksums, from the genome browser site. Search finds genes by their earlier 717 gene IDs. Gene pages with a KEGG number have a Pathways card linking to KEGG, a new Data access page explains how to fetch the hub\u2019s files directly, and every gene page has a link for reporting a problem.',
+    'Gene, allele pair and tandem array pages link to the gene in the genome browser, to its region sequence and to BLAST, and a Tools menu in the header opens those sites.',
     'Allele pair pages and tandem array pages can align two proteins side by side and report how much of them is identical or similar. On an array page, pick any two members (2026-12-10).',
+  ]],
+  ['0.22.1', '2026-10-17', 'Study labels, read counts and expression statistics', [
     'On a gene page, hovering a study number in the \u201cWhere the samples come from\u201d grid shows a small card with the study name, author, year and key facts; clicking keeps it open, and its link opens the study page. The long list under the grid is gone (2026-11-13).',
     'Young leaf, old leaf and whole-leaf samples are now grouped as one leaf wherever samples are grouped by tissue. Study pages keep the original labels (2026-11-13).',
     'On the gene map, genes too small to show exons are drawn as arrow-shaped blocks, so the strand shows at most zooms. Dragging with the mouse or swiping sideways now moves along the chromosome; hold Shift while dragging to zoom (2026-11-13).',

@@ -33,5 +33,5 @@ keywords:
   - lineage-specific genes
   - expression data
 license-url: "https://github.com/TsailabBioinformatics/717-gene-hub/blob/main/LICENSE"
-version: "0.22.1"
-date-released: "2026-10-17"
+version: "0.23.0"
+date-released: "2026-12-10"

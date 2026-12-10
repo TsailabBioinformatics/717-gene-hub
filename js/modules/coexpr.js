@@ -34,11 +34,11 @@ function geneCard(g) {
       const d = desc[gp.pos.get(x.id)] || '';
       const tag = rel(x.id);
       return el('tr', {},
-        el('td', { class: 'num muted' }, String(k + 1)),
+        el('td', { class: 'num muted coexpr-rank' }, String(k + 1)),
         el('td', {}, el('a', { href: `#/gene/${x.id}`, class: 'mono' }, x.id),
           tag ? el('span', { class: tag === 'other haplotype' ? 'muted' : 'coexpr-flag' }, ` ${tag}`) : null),
         el('td', { class: 'bz-desc', title: d }, d ? d.toLowerCase() : el('span', { class: 'muted' }, '–')),
-        el('td', { class: 'num mono' }, x.r.toFixed(3)));
+        el('td', { class: 'num mono coexpr-r' }, x.r.toFixed(3)));
     };
     const tbody = el('tbody', {}, ...nb.slice(0, SHOW).map(row));
     const more = nb.length > SHOW ? el('button', { type: 'button', class: 'btn ghost', 'data-coexpr-more': '',
@@ -51,7 +51,7 @@ function geneCard(g) {
     const nMates = nb.filter((x) => mates.has(x.id)).length;
     body.replaceChildren(basis,
       el('div', { class: 'scroll-x' }, el('table', { class: 'data', 'data-coexpr-table': '' },
-        el('thead', {}, el('tr', {}, el('th', { class: 'num' }, '#'), el('th', {}, 'Gene'),
+        el('thead', {}, el('tr', {}, el('th', { class: 'num coexpr-rank' }, '#'), el('th', {}, 'Gene'),
           el('th', {}, 'Description'), el('th', { class: 'num' }, 'r'))),
         tbody)),
       el('div', { class: 'bz-actions', style: 'margin-top:8px' }, more, send),

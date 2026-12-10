@@ -9,15 +9,71 @@ lives in the `VERSION` file, which `build_data.py` stamps into the manifest and
 `scripts/check_version.py` holds equal to `CITATION.cff` and to the newest versioned
 heading here. Unversioned headings are skipped by that check by design.
 
-## Protein comparison on allele pair and tandem array pages
+## 0.23.0 — 2026-12-10 — Transcripts, orthologs, gene lists, synteny views, downloads and links to BLAST and the genome browser
 
-Site only. A new card aligns two proteins in the browser (`js/core/protalign.js`): on the allele
+Six lines of work released together; `data/` gains transcripts, orthologs, enrichment tables,
+co-expression neighbours, syntenic anchors, earlier gene IDs and KEGG links. No existing gene value
+changed except the new `tx` range on each gene record.
+
+**Transcripts.** New stage `build_transcripts.py` reads all 65,042 HAP1 and 65,212 HAP2 transcripts
+from the v5.1 `gene_exons.gff3` into `data/tx/tx_<hap>.gzb` (one gzip member per gene) and stamps
+`tx=[offset,length,count]` on each gene record. No sequence is added: the page rebuilds every
+transcript, CDS and protein from the genomic span already published, and the stage's gate requires
+exact equality with the release's all-transcript FASTA (130,254 of 130,254). A Transcripts card draws
+and lists every transcript (exons, coding part, lengths) with FASTA and links to the genome browser,
+region sequence and BLAST; search and the address accept transcript IDs.
+
+**Orthologs.** New stage `build_orthologs.py` reads the hub's GENESPACE run: syntenic anchors
+(8 species) and OrthoFinder gene-tree orthologues (10 species), kept apart as two claims, into
+`data/ortho/` with a hashed reverse index. An Orthologs card in the Synteny band; search by Potri,
+Podel, Sapur, Eucgr, VIT, AT, GWHG or LOC IDs lands on the 717 orthologs. Descent-group and tandem
+array pages align up to 50 member proteins (Kalign 3.3.1) and build a tree (FastTree 2.1.11), both
+vendored WebAssembly builds under `js/vendor/biowasm`, run in the reader's browser.
+
+**Gene lists and co-expression.** `#/list` takes up to 5,000 IDs (717 gene or transcript,
+P. trichocarpa, Arabidopsis, gene names), shows chosen columns, exports TSV or FASTA, and tests
+enrichment in the browser (one-sided hypergeometric, Benjamini-Hochberg, within one haplotype).
+`build_enrichment.py` writes GO for both haplotypes (GO release 2026-07-26, propagated along is_a and
+part_of) and Pfam, PANTHER and KOG for HAP1 only (the release left those columns empty for HAP2).
+`build_coexpr.py` writes each gene's 50 most correlated genes over the 652 samples (Pearson on
+log2(TPM+1), genes with TPM >= 1 in >= 20 samples) as fixed 200-byte records read by byte range;
+a Co-expressed genes card shows them with measured caveats. A Gene list tab joins the header.
+
+**Expression picture and synteny views.** A drawn poplar coloured by the gene's tissue means, a
+syntenic block card below the locus view, and a `#/dotplot` page (HAP1 against HAP2, each haplotype
+against P. trichocarpa). New stage `build_synteny_views.py` writes `data/synteny/` (341,823 GENESPACE
+anchors against the other haplotype and eight panel genomes) and refuses to write unless every 717
+anchor gene sits on its gene record's chromosome and start.
+
+**Downloads, earlier IDs and pathways.** Downloads lists the genome FASTA and gene and repeat GFF3
+files the genome browser site serves, with sizes and SHA-256 (`build_genome_files.py`). Search accepts
+717 v3.1 and v4.1 gene IDs (`make_old_ids_source.py`, `build_old_ids.py`) and older P. trichocarpa
+names. Tied identical proteins are resolved by position (on chromosomes unchanged between assemblies
+v4.0 and v5.0) or copy order, never by DIAMOND's choice between equal hits; this corrects 127 v4.1 IDs
+that the first version pointed at the wrong copy. Re-checked independently at release: every identical
+row has the same protein on the same chromosome, all 723 tied v4.1 rows sit at the target's
+coordinates or its best overlap, and the flanking-gene test finds no wrong copy among the tied v3.1
+and v4.1 rows it can decide. A Pathways card links KEGG reference pathways (`build_kegg.py`), a Data
+access page documents the files as a read-only interface, and gene pages get a Report a problem link.
+
+**Links to BLAST and the genome browser.** View in genome browser, Region sequence and BLAST links on
+gene, allele pair and tandem array pages, and a Tools menu in the header; every address is built in
+`js/core/sitelinks.js`. Gene records keep 0-based (BED) starts, so outgoing links add one.
+
+**Protein comparison on allele pair and tandem array pages.** A new card aligns two proteins in the browser (`js/core/protalign.js`): on the allele
 pair page the HAP1 and HAP2 alleles, on a tandem array page any two members picked from two
 menus. Affine-gap dynamic programming with BLOSUM62, gap open 11, extend 1, whole proteins
 (global) or best matching stretch (local); proteins over 25 million matrix cells together are
 aligned locally and only on request. The aligner is the JavaScript path of the tandem criteria
 explorer; its scores matched Biopython's PairwiseAligner on 80 of 80 test pairs (40 global,
 40 local). Proteins come from the same sequence files as the Sequences card, so no new data.
+
+**Fixes.** The search results subtitle no longer prints "nullnull" after the query (two unused notes
+handed to `replaceChildren`); `genepage:no-leaked-null` now scans two search pages as well. On a
+narrow phone the co-expression table drops its rank column so the r column stays on screen.
+
+**Checks.** `header:grouped-tabs-stay-reachable` expects ten tabs (Gene list and Tools added);
+new checks for orthologs, gene lists and co-expression come with their branches.
 
 ## Study cards, merged leaf, arrow-shaped genes, drag to pan, header title
 

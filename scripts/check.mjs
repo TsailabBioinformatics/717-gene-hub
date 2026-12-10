@@ -1940,11 +1940,20 @@ for (const [name, gid, want] of [
     const m = LEAK.exec(t);
     if (m) hits.push(`${gid}: "${t.slice(Math.max(0, m.index - 50), m.index + 20).replace(/\n/g, ' ')}"`);
   }
+  // The search subtitle once printed "nullnull" after the query (two unused notes handed to
+  // replaceChildren). A plain query, and one with a word that matches nothing (the partial note).
+  for (const q of ['CCoAOMT1', 'myb zzqxw']) {
+    await np.goto(`${base}/#/search/${encodeURIComponent(q)}`, { waitUntil: 'networkidle' });
+    await np.waitForTimeout(1500);
+    const t = await np.evaluate(() => document.querySelector('#view').innerText);
+    const m = LEAK.exec(t);
+    if (m) hits.push(`search ${q}: "${t.slice(Math.max(0, m.index - 50), m.index + 20).replace(/\n/g, ' ')}"`);
+  }
   const sees = LEAK.test(await np.evaluate(() => { const s = document.createElement('span'); s.append('3 more', null); return s.textContent; }));
   const ok = !hits.length && sees;
   if (!ok) failures++;
   console.log(`\n### genepage:no-leaked-null  ${ok ? 'OK' : 'FAIL'}`);
-  console.log(`   4 gene pages scanned; positive control detected: ${sees}`);
+  console.log(`   4 gene pages and 2 search pages scanned; positive control detected: ${sees}`);
   hits.forEach((h) => console.log('   !! ' + h));
   await np.close();
 }

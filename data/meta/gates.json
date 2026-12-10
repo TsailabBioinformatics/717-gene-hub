@@ -1,5 +1,5 @@
 {
- "data_version": "0.22.1",
+ "data_version": "0.23.0",
  "n_checks": 106,
  "n_failed": 0,
  "checks": [
@@ -296,7 +296,7 @@
   {
    "name": "no embargoed LSG candidate label in any published file",
    "ok": true,
-   "detail": "1483 text files"
+   "detail": "2201 text files"
   },
   {
    "name": "ancestral karyotype counts match the placement coverage, per haplotype",
