@@ -296,7 +296,7 @@
   {
    "name": "no embargoed LSG candidate label in any published file",
    "ok": true,
-   "detail": "1489 text files"
+   "detail": "1666 text files"
   },
   {
    "name": "ancestral karyotype counts match the placement coverage, per haplotype",
