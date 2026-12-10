@@ -16,7 +16,7 @@
 // reader compare the duplication-class view against the expression view side by side
 // rather than losing one to see the other.
 import { el, clear } from '../core/dom.js';
-import { getGene, loadLocusTile, loadExprVector, loadContrasts } from '../core/data.js';
+import { getGene, loadLocusTile, loadLocusIndex, loadExprVector, loadContrasts } from '../core/data.js';
 import { palette } from '../core/palette.js';
 import { onDispose } from '../core/lifecycle.js';
 
@@ -39,7 +39,11 @@ async function loadWindow(hap, chr, start, geneId, flank) {
   const need = [];
   if (i < flank && mb > 0) need.push(mb - 1);
   if (i > genes.length - 1 - flank) need.push(mb + 1);
-  for (const m of need) {
+  // Only ask for neighbouring Mb that hold genes: chromosome ends and gene-free stretches have
+  // no tile, and asking anyway shows up as a failed request in the browser console.
+  const have = await loadLocusIndex(hap, chr)
+    .then((idx) => new Set(idx.map((r) => Math.floor(r.s / MB)))).catch(() => null);
+  for (const m of need.filter((x) => !have || have.has(x))) {
     try { tiles.push(await loadLocusTile(hap, chr, m)); } catch { /* chromosome edge */ }
   }
   genes = tiles.flat().sort((a, b) => a.s - b.s);

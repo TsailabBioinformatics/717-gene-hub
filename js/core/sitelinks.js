@@ -6,7 +6,9 @@
 //   region sequence  <BROWSER>region.html?hap=&chr=&start=&end=&strand=&up=&down=
 //   BLAST            <BLAST>#program=<program>&db=<database>&q=<URL-encoded FASTA>
 //
-// Coordinates are 1-based and inclusive, as on the gene records; chromosome names are spelled
+// The companion sites take 1-based, inclusive coordinates. The hub's gene and array records keep
+// BED-style spans (0-based start, end inclusive in 1-based terms), so every start passed in here
+// is a record start and is shifted by one on the way out (oneBased). Chromosome names are spelled
 // exactly as the gene records spell them.
 import { el } from './dom.js';
 
@@ -20,10 +22,12 @@ export const DEFAULT_UPSTREAM = 2000;
 
 const HAP = (h) => (String(h).toLowerCase() === 'hap2' ? 'HAP2' : 'HAP1');
 const int = (n) => Math.max(0, Math.round(Number(n) || 0));
+/** A record (BED, 0-based) start as the 1-based first base the companion sites expect. */
+export const oneBased = (bedStart) => int(bedStart) + 1;
 
-/** The genome browser opened on chr:start-end, widened by `pad` bases each side. */
+/** The genome browser opened on a record span (BED start, end), widened by `pad` bases each side. */
 export function browserHref(hap, chr, start, end, pad = 0) {
-  const s = Math.max(1, int(start) - int(pad));
+  const s = Math.max(1, oneBased(start) - int(pad));
   const e = Math.max(s, int(end) + int(pad));
   return `${GENOME_BROWSER_URL}?loc=${HAP(hap)}:${encodeURIComponent(chr)}:${s}-${e}`;
 }
@@ -35,7 +39,7 @@ export const geneBrowserHref = (g, pad = BROWSER_PAD) => browserHref(g.hap, g.ch
  *  relative to the gene's strand. */
 export function regionHref(g, up = 0, down = 0) {
   const p = new URLSearchParams({
-    hap: HAP(g.hap), chr: g.chr, start: String(int(g.start)), end: String(int(g.end)),
+    hap: HAP(g.hap), chr: g.chr, start: String(oneBased(g.start)), end: String(int(g.end)),
     strand: g.strand === '-' ? '-' : '+',
   });
   if (int(up)) p.set('up', String(int(up)));
