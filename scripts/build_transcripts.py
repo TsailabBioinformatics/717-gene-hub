@@ -25,6 +25,7 @@ rebuild, done here exactly as the page does it, against the release's own FASTA:
   - every exon lies inside the gene span, exons do not overlap, all on the gene's strand;
   - every coding segment lies inside an exon, and the coding segments are exactly the exons
     clipped to [first coding base, last coding base] (so storing two numbers loses nothing);
+  - the gene span is exactly the union of its transcripts (the page relies on it);
   - the transcript spliced out of the genomic span equals transcript.fa, the CDS equals cds.fa,
     and the CDS translated (from its phase) equals protein.fa without the terminal stop.
 
@@ -218,6 +219,11 @@ def main():
                 if bad:
                     problems.append(f"{name}: {', '.join(bad)}")
                 out.append(t)
+            # The page finds the gene's first base as end - (furthest exon end) + 1, so the
+            # gene span must be exactly the union of its transcripts.
+            if out and (min(t["x"][0][0] for t in out) != 0
+                        or max(t["x"][-1][0] + t["x"][-1][1] for t in out) != gend - gstart + 1):
+                problems.append(f"{gid}: gene span is not the union of its transcripts")
             out.sort(key=lambda t: (0 if t.get("p") else 1, t["n"]))
             n_tx += len(out)
             built[gid] = (g, left, strand, out)
