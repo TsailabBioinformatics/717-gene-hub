@@ -8,6 +8,7 @@ import { paperExpr, paperHighest, lsgStatus, qcBanner, isQcFlagged, releaseLine,
 import { glossaryView } from './modules/glossary.js';
 import { changesView } from './modules/changes.js';
 import { downloadsView } from './modules/downloads.js';
+import { dataAccessView } from './modules/dataaccess.js';
 import { linkHub, brush } from './core/designmap.js';
 import { designOf, designDrawing, contrastList, studyContrasts, sampleSelection } from './core/studydesign.js';
 import { FACTOR_LABEL, sampleTissue } from './core/studydesigns.js';
@@ -924,6 +925,14 @@ route(/^\/downloads$/, async (navigation) => {
   markNav();
 });
 
+// #/data-access -- the static files as a read-only interface for scripts.
+route(/^\/data-access$/, async (navigation) => {
+  const { setView, loading } = scopedView(navigation);
+  loading('Loading\u2026');
+  setView(await dataAccessView(await loadManifest()));
+  markNav();
+});
+
 route(/^\/browse$/, async (navigation) => {
   const { setView, loading } = scopedView(navigation);
   loading('Loading the gene index…');
@@ -1181,6 +1190,7 @@ route(/^\/study\/(\d+)$/, async (idStr, navigation) => {
         releaseLine(man),
         ' · ', el('a', { href: '#/downloads' }, 'downloads'),
         ' · ', el('a', { href: '#/glossary' }, 'glossary'),
+        ' · ', el('a', { href: '#/data-access' }, 'data access'),
         ' · ', el('a', { href: `mailto:${CONTACT}?subject=717%20Gene%20Hub` }, 'contact / report a problem'),
         ' · ', el('a', { href: REPO_URL, target: '_blank', rel: 'noopener' }, 'repository'),
         ' · ', el('a', { href: '#/module/about' }, 'about')));

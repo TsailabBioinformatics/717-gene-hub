@@ -406,6 +406,45 @@ export function loadAlias() {
   return _alias;
 }
 
+/* ---------- earlier gene IDs ----------
+ *  data/index/oldid/<b>.json (scripts/build_old_ids.py): lower-case earlier ID ->
+ *  [[gene position, code(, via)], ...]. MIRRORS build_old_ids.py:bucket() and BUCKETS. */
+const OLDID_BUCKETS = 128;
+export const OLDID_CODE = {
+  1: ['v3.1', 'identical protein'], 2: ['v3.1', 'best reciprocal protein match'],
+  3: ['v4.1', 'identical protein'], 4: ['v4.1', 'best reciprocal protein match'],
+  5: ['v4.1', 'same place on the chromosome'], 6: ['P. trichocarpa', 'older name'],
+};
+export function oldIdBucket(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) >>> 0;
+  return h % OLDID_BUCKETS;
+}
+/** Hits for one earlier ID, or []. Only an ID-shaped query (one token with a digit) is looked up. */
+export async function lookupOldId(query) {
+  const k = String(query || '').trim().toLowerCase().replace(/\.(g|p|t|\d+)$/, '');
+  if (k.length < 6 || /\s/.test(k) || !/\d/.test(k) || /^ptxa/.test(k)) return [];
+  const b = await fetchJSON(`data/index/oldid/${oldIdBucket(k)}.json`).catch(() => ({}));
+  return b[k] || [];
+}
+export const loadOldIdMeta = () => fetchJSON('data/index/oldid/meta.json');
+
+/* ---------- KEGG (scripts/build_kegg.py) ---------- */
+export const loadKeggPathways = () => fetchJSON('data/kegg/pathways.json');
+/** [[KO...], [EC...], koSource] for one gene, or null. */
+export async function loadKegg(geneId) {
+  const m = /^PtXa(TreH|AlbH)\.(?:(\d\d)G\d+|T\d+)$/.exec(geneId);
+  if (!m) return null;
+  const key = `${m[1] === 'TreH' ? 'hap1' : 'hap2'}/${m[2] ? 'Chr' + m[2] : 'scaffolds'}`;
+  const meta = await loadKeggPathways();
+  if (!(meta.files || []).includes(key)) return null;
+  const d = await fetchJSON(`data/kegg/${key}.json`);
+  return d[geneId] || null;
+}
+
+/* ---------- whole-genome downloads (scripts/build_genome_files.py) ---------- */
+export const loadGenomeFiles = () => fetchJSON('data/index/genome_files.json');
+
 /* ---------- search ----------
  *  The index (build_search.py) maps each token to the genes it occurs in and, per gene, which
  *  field it came from. A query is split into words; each word is matched as a whole token,
@@ -493,6 +532,15 @@ export async function searchGenesRanked(query) {
         why.set(i, { field: 'gene ID', token: ids[i], kind: ids[i].toUpperCase() === up ? 'exact' : 'prefix' });
       }
     }
+  }
+  const oldHits = await lookupOldId(q);
+  for (const [i, code, via] of oldHits) {
+    if (boost.has(i)) continue;
+    boost.set(i, 4e4);
+    const [ver, how] = OLDID_CODE[code] || ['earlier', ''];
+    why.set(i, { field: 'earlier ID', token: q, kind: 'exact',
+      note: code === 6 ? `an older P. trichocarpa name of ${via}, this gene's ortholog`
+        : `the ${ver} ID of this gene (${how})` });
   }
   const potriKey = ql.replace(/\.v\d+(\.\d+)?$/, '').replace(/^(potri\.\d{3}g\d{6})\.\d+$/, '$1');
   const atKey = ql.replace(/^(at[1-5cm]g\d{5})\.\d+$/, '$1');

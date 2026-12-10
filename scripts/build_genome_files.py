@@ -22,9 +22,9 @@ BASE = os.environ.get("GENOME_FILES_BASE", "https://chenhsieh.github.io/717-geno
 PUBLIC = "https://chenhsieh.github.io/717-genome-browser/download/"
 KINDS = [("genome", "Genome sequence", "the assembled chromosomes and scaffolds, assembly v5.0"),
          ("genes", "Gene models (GFF3)", "every gene, transcript, exon and coding segment, annotation v5.1, all transcripts"),
-         ("protein", "Proteins", "one protein per gene (the primary transcript), annotation v5.1"),
-         ("cds", "Coding sequences", "one coding sequence per gene (the primary transcript), annotation v5.1"),
-         ("transcript", "Transcripts", "one transcript per gene (the primary transcript), annotation v5.1")]
+         ("protein", "Proteins", "protein sequences of the gene models, annotation v5.1"),
+         ("cds", "Coding sequences", "coding sequences of the gene models, annotation v5.1"),
+         ("transcript", "Transcripts", "transcript sequences of the gene models, annotation v5.1")]
 EXT = {"genome": "fa.gz", "genes": "gff3.gz", "protein": "fa.gz", "cds": "fa.gz", "transcript": "fa.gz"}
 SHA = re.compile(r"\b([0-9a-f]{64})\b")
 

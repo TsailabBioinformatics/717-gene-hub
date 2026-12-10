@@ -58,6 +58,24 @@ available to ask.
 - A release that changes data updates `VERSION`, `CITATION.cff`, the version tag in `index.html`,
   `data/meta/manifest.json` and `CHANGELOG.md` together; `scripts/check_version.py` checks they agree.
 
+## Downloads, earlier IDs and KEGG links
+
+- **Licence: PLACEHOLDER.** No licence has been chosen for the hub's own data, and the public
+  pages deliberately do not name one. When the lab decides, update README.md, the Downloads page
+  and the Data access page together (see TODO.md).
+- **Whole-genome files** (genome, GFF3, protein, CDS and transcript FASTA for both haplotypes)
+  are hosted on the companion genome browser site, not here. `scripts/build_genome_files.py`
+  reads their sizes and SHA-256 checksums from that site; run it after those files change.
+- **Earlier gene IDs** (717 v3.1 and v4.1, older P. trichocarpa names): matched once by
+  `scripts/make_old_ids_source.py` (a cluster job, about two minutes), then indexed by
+  `scripts/build_old_ids.py`. The method is in `sources/old_ids.provenance.json`.
+- **KEGG pathway links**: `scripts/make_kegg_source.py` reads the annotation and KEGG's public
+  service (the retrieval date is recorded); `scripts/build_kegg.py` writes the per-gene files.
+  Refresh it when KEGG renames or adds pathways; nothing else depends on it.
+- **Data access page** (`#/data-access`) promises that file addresses stay the same between data
+  versions and that renamed or removed fields are announced on What changed. Keep that promise
+  or change the page.
+
 ## Who to ask
 
 Questions about the data or the analysis: the contact address on the site's About page.
