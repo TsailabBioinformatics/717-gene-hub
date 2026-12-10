@@ -1,0 +1,11 @@
+WebAssembly builds from biowasm (https://biowasm.com), vendored unmodified from
+https://biowasm.com/cdn/v3/ on 2026-12-10:
+
+  aioli.js                  Aioli, the biowasm loader (MIT)
+  kalign/kalign.{js,wasm}   Kalign 3.3.1 multiple sequence aligner (GPL-3.0;
+                            source https://github.com/TimoLassmann/kalign)
+  fasttree/fasttree.{js,wasm} FastTree 2.1.11 (GPL-2.0 or later;
+                            source http://www.microbesonline.org/fasttree/)
+
+Separate programs run in the reader's browser on request (js/core/msa.js); never on page load.
+Build recipes: https://github.com/biowasm/biowasm

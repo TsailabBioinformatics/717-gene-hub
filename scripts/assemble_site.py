@@ -66,7 +66,9 @@ def allowed_source(rel: Path) -> bool:
     if parts[0] == "js":
         # The vendor license is distributed with the minified library; its README is a repo
         # note, not an asset requested by the atlas.
-        return rel.suffix == ".js" or posix == "js/vendor/3dmol/LICENSE"
+        return (rel.suffix == ".js" or posix == "js/vendor/3dmol/LICENSE"
+                # Kalign and FastTree run in the browser as WebAssembly (js/vendor/biowasm/README)
+                or (posix.startswith("js/vendor/biowasm/") and rel.suffix == ".wasm"))
     if parts[0] == "data":
         # Current data is JSON, range-addressed gzip-member blobs, and gzip-compressed model
         # buckets.  Add a type deliberately if a future client needs another one.
