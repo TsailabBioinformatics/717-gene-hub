@@ -26,6 +26,7 @@ import { familyView } from './modules/family.js';
 import { statusView } from './modules/status.js';
 import { copiesView } from './modules/copies.js';
 import { arrayView, arraysIndexView } from './modules/arrays.js';
+import { reportProblemHref } from './core/feedback.js';
 
 const view = () => document.getElementById('view');
 const mountView = (node, navigation) => {
@@ -732,7 +733,10 @@ function geneHeader(g, kb) {
       el('a', { class: 'btn', href: `#/pair/${g.id}` }, g.allele && g.allele.id ? 'Compare alleles' : 'Allele pair'),
       el('a', { class: 'btn', href: `#/map/${g.hap}/${g.chr}` }, 'Genome map'),
       el('a', { class: 'btn', href: browseHref({ hap: g.hap, chr: g.chr }) }, `Browse ${g.chr}`),
-      faBtn, copyBtn, dlBtn));
+      faBtn, copyBtn, dlBtn,
+      el('a', { class: 'btn', href: reportProblemHref(g.id, dataVersion()), target: '_blank', rel: 'noopener',
+        'data-report-problem': '', title: 'Opens a new issue on the public repository, with this gene and page filled in' },
+        'Report a problem')));
 }
 
 route(/^\/gene\/(.+)$/, async (rawId, navigation) => {

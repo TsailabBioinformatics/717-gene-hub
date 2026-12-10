@@ -1,0 +1,64 @@
+{
+ "buckets": 128,
+ "codes": {
+  "1": "v3.1 ID, identical protein",
+  "2": "v3.1 ID, reciprocal best protein match",
+  "3": "v4.1 ID, identical protein",
+  "4": "v4.1 ID, reciprocal best protein match",
+  "5": "v4.1 ID, same place on an unchanged chromosome",
+  "6": "older P. trichocarpa name of an ortholog"
+ },
+ "counts_by_annotation": {
+  "v3_hap1": {
+   "identical": 8195,
+   "old_genes": 33163,
+   "place": 0,
+   "protein": 20215,
+   "rbh_other_chromosome": 139,
+   "unmatched": 4753
+  },
+  "v3_hap2": {
+   "identical": 8045,
+   "old_genes": 33071,
+   "place": 0,
+   "protein": 20220,
+   "rbh_other_chromosome": 113,
+   "unmatched": 4806
+  },
+  "v4_hap1": {
+   "chromosomes_identical_in_both_assemblies": 36,
+   "identical": 31121,
+   "old_genes": 32151,
+   "place": 391,
+   "protein": 367,
+   "rbh_other_chromosome": 26,
+   "unmatched": 272
+  },
+  "v4_hap2": {
+   "chromosomes_identical_in_both_assemblies": 21,
+   "identical": 31473,
+   "old_genes": 31823,
+   "place": 350,
+   "protein": 0,
+   "rbh_other_chromosome": 33,
+   "unmatched": 0
+  }
+ },
+ "earlier_ids": 164571,
+ "hub_genes_reached": 63661,
+ "indexed": {
+  "ptri_older_name": 44200,
+  "v3_identical": 16240,
+  "v3_protein": 40435,
+  "v4_identical": 62594,
+  "v4_place": 741,
+  "v4_protein": 367
+ },
+ "method": {
+  "identical": "reciprocal best DIAMOND blastp hit (highest bit score each way, -k 5), same chromosome, identical protein",
+  "place": "v4.1 only, chromosomes of identical length in assemblies v4.0 and v5.0; no reciprocal best hit; exactly one v5.1 gene on the same strand overlapping at least half of the longer of the two",
+  "protein": "reciprocal best DIAMOND blastp hit, same chromosome name, any identity"
+ },
+ "ptri_older_names_skipped_as_current_ids": 0,
+ "tool": "diamond version 2.1.12"
+}

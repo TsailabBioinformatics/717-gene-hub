@@ -1,0 +1,119 @@
+{
+ "checked": "2026-12-10",
+ "base": "https://chenhsieh.github.io/717-genome-browser/download/",
+ "posted": 0,
+ "files": [
+  {
+   "hap": "HAP1",
+   "kind": "genome",
+   "label": "Genome sequence",
+   "what": "the assembled chromosomes and scaffolds, assembly v5.0",
+   "name": "HAP1.genome.fa.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/download/HAP1.genome.fa.gz",
+   "sha256_href": "https://chenhsieh.github.io/717-genome-browser/download/HAP1.genome.fa.gz.sha256",
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "hap": "HAP1",
+   "kind": "genes",
+   "label": "Gene models (GFF3)",
+   "what": "every gene, transcript, exon and coding segment, annotation v5.1, all transcripts",
+   "name": "HAP1.genes.gff3.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/download/HAP1.genes.gff3.gz",
+   "sha256_href": "https://chenhsieh.github.io/717-genome-browser/download/HAP1.genes.gff3.gz.sha256",
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "hap": "HAP1",
+   "kind": "protein",
+   "label": "Proteins",
+   "what": "one protein per gene (the primary transcript), annotation v5.1",
+   "name": "HAP1.protein.fa.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/download/HAP1.protein.fa.gz",
+   "sha256_href": "https://chenhsieh.github.io/717-genome-browser/download/HAP1.protein.fa.gz.sha256",
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "hap": "HAP1",
+   "kind": "cds",
+   "label": "Coding sequences",
+   "what": "one coding sequence per gene (the primary transcript), annotation v5.1",
+   "name": "HAP1.cds.fa.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/download/HAP1.cds.fa.gz",
+   "sha256_href": "https://chenhsieh.github.io/717-genome-browser/download/HAP1.cds.fa.gz.sha256",
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "hap": "HAP1",
+   "kind": "transcript",
+   "label": "Transcripts",
+   "what": "one transcript per gene (the primary transcript), annotation v5.1",
+   "name": "HAP1.transcript.fa.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/download/HAP1.transcript.fa.gz",
+   "sha256_href": "https://chenhsieh.github.io/717-genome-browser/download/HAP1.transcript.fa.gz.sha256",
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "hap": "HAP2",
+   "kind": "genome",
+   "label": "Genome sequence",
+   "what": "the assembled chromosomes and scaffolds, assembly v5.0",
+   "name": "HAP2.genome.fa.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/download/HAP2.genome.fa.gz",
+   "sha256_href": "https://chenhsieh.github.io/717-genome-browser/download/HAP2.genome.fa.gz.sha256",
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "hap": "HAP2",
+   "kind": "genes",
+   "label": "Gene models (GFF3)",
+   "what": "every gene, transcript, exon and coding segment, annotation v5.1, all transcripts",
+   "name": "HAP2.genes.gff3.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/download/HAP2.genes.gff3.gz",
+   "sha256_href": "https://chenhsieh.github.io/717-genome-browser/download/HAP2.genes.gff3.gz.sha256",
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "hap": "HAP2",
+   "kind": "protein",
+   "label": "Proteins",
+   "what": "one protein per gene (the primary transcript), annotation v5.1",
+   "name": "HAP2.protein.fa.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/download/HAP2.protein.fa.gz",
+   "sha256_href": "https://chenhsieh.github.io/717-genome-browser/download/HAP2.protein.fa.gz.sha256",
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "hap": "HAP2",
+   "kind": "cds",
+   "label": "Coding sequences",
+   "what": "one coding sequence per gene (the primary transcript), annotation v5.1",
+   "name": "HAP2.cds.fa.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/download/HAP2.cds.fa.gz",
+   "sha256_href": "https://chenhsieh.github.io/717-genome-browser/download/HAP2.cds.fa.gz.sha256",
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "hap": "HAP2",
+   "kind": "transcript",
+   "label": "Transcripts",
+   "what": "one transcript per gene (the primary transcript), annotation v5.1",
+   "name": "HAP2.transcript.fa.gz",
+   "href": "https://chenhsieh.github.io/717-genome-browser/download/HAP2.transcript.fa.gz",
+   "sha256_href": "https://chenhsieh.github.io/717-genome-browser/download/HAP2.transcript.fa.gz.sha256",
+   "bytes": null,
+   "sha256": null
+  }
+ ],
+ "citation": "Zhou R, Jenkins JW, Zeng Y, Shu S, Jang H, Harding SA, Williams M, Plott C, Barry KW, Koriabine M, Amirebrahimi M, Talag J, Rajasekar S, Grimwood J, Schmitz RJ, Dawe RK, Schmutz J, Tsai CJ (2023). Haplotype-resolved genome assembly of Populus tremula \u00d7 P. alba reveals aspen-specific megabase satellite DNA. The Plant Journal 116(4): 1003-1017.",
+ "citation_doi": "10.1111/tpj.16454"
+}

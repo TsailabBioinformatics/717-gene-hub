@@ -40,6 +40,8 @@ SOURCE_GENERATORS = {
     "make_gene_model_source.py",
     "make_kaks_source.py",
     "make_karyotype_source.py",
+    "make_kegg_source.py",
+    "make_old_ids_source.py",
     "make_peptide_detail_source.py",
     "make_pool_frozen_source.py",
     "make_proteomics_v2_source.py",

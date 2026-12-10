@@ -1,0 +1,78 @@
+{
+ "what": "Earlier 717 gene IDs (preliminary annotations v3.1 and v4.1, JGI) matched to v5.1 genes; P. trichocarpa older gene names from Phytozome's synonym table.",
+ "generated_by": "scripts/make_old_ids_source.py",
+ "generated": "2026-12-10",
+ "inputs": {
+  "v3_hap1": [
+   "717genomeV3/PtremulaxPopulusalbaHAP1.v3.1.prelim.annot/PtremulaxPopulusalbav3.1.primaryTrs.pep.fa",
+   "717genomeV3/PtremulaxPopulusalbaHAP1.v3.1.prelim.annot/PtremulaxPopulusalbav3.1.primaryTrs.gff3"
+  ],
+  "v3_hap2": [
+   "717genomeV3/PtremulaxPopulusalbaHAP2.v3.1.prelim.annot/PtremulaxPopulusalbaHAP2v3.1.primaryTrs.pep.fa",
+   "717genomeV3/PtremulaxPopulusalbaHAP2.v3.1.prelim.annot/PtremulaxPopulusalbaHAP2v3.1.primaryTrs.gff3"
+  ],
+  "v4_hap1": [
+   "717genomeV4/PtremulaxPopulusalbaHAP1.v4.1.prelim.annot/PtremulaxPopulusalbav4.1.primaryTrs.pep.fa",
+   "717genomeV4/PtremulaxPopulusalbaHAP1.v4.1.prelim.annot/PtremulaxPopulusalbav4.1.primaryTrs.gff3"
+  ],
+  "v4_hap2": [
+   "717genomeV4/PtremulaxPopulusalbaHAP2.v4.1.prelim.annot/PtremulaxPopulusalbaHAP2v4.1.primaryTrs.pep.fa",
+   "717genomeV4/PtremulaxPopulusalbaHAP2.v4.1.prelim.annot/PtremulaxPopulusalbaHAP2v4.1.primaryTrs.gff3"
+  ],
+  "v5.1_hap1": [
+   "717Official/annotation/PtremulaxPopulusalbaHAP1_717_v5.1.protein_primaryTranscriptOnly.fa",
+   "717Official/annotation/PtremulaxPopulusalbaHAP1_717_v5.1.gene.gff3"
+  ],
+  "v5.1_hap2": [
+   "717Official/annotation/PtremulaxPopulusalbaHAP2_716_v5.1.protein_primaryTranscriptOnly.fa",
+   "717Official/annotation/PtremulaxPopulusalbaHAP2_716_v5.1.gene.gff3"
+  ],
+  "ptri_synonyms": "popv4.1_Phytozome/annotation/Ptrichocarpa_533_v4.1.synonym.txt"
+ },
+ "inputs_root": "the lab's shared reference folder",
+ "tool": "diamond version 2.1.12",
+ "method": {
+  "identical": "reciprocal best DIAMOND blastp hit (highest bit score each way, -k 5), same chromosome, identical protein",
+  "protein": "reciprocal best DIAMOND blastp hit, same chromosome name, any identity",
+  "place": "v4.1 only, chromosomes of identical length in assemblies v4.0 and v5.0; no reciprocal best hit; exactly one v5.1 gene on the same strand overlapping at least half of the longer of the two"
+ },
+ "counts": {
+  "v3_hap1": {
+   "old_genes": 33163,
+   "protein": 20215,
+   "identical": 8195,
+   "rbh_other_chromosome": 139,
+   "place": 0,
+   "unmatched": 4753
+  },
+  "v3_hap2": {
+   "old_genes": 33071,
+   "rbh_other_chromosome": 113,
+   "protein": 20220,
+   "identical": 8045,
+   "place": 0,
+   "unmatched": 4806
+  },
+  "v4_hap1": {
+   "old_genes": 32151,
+   "identical": 31121,
+   "protein": 367,
+   "rbh_other_chromosome": 26,
+   "place": 391,
+   "chromosomes_identical_in_both_assemblies": 36,
+   "unmatched": 272
+  },
+  "v4_hap2": {
+   "old_genes": 31823,
+   "identical": 31473,
+   "rbh_other_chromosome": 33,
+   "place": 350,
+   "chromosomes_identical_in_both_assemblies": 21,
+   "protein": 0,
+   "unmatched": 0
+  }
+ },
+ "ptri_genes_with_older_names": 25579,
+ "ptri_older_names": 47083,
+ "seconds": 83
+}

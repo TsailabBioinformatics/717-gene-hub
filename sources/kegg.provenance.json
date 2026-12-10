@@ -1,0 +1,41 @@
+{
+ "what": "KEGG KO and EC numbers of v5.1 genes (primary transcript) and their KEGG reference pathways",
+ "generated_by": "scripts/make_kegg_source.py",
+ "generated": "2026-12-10",
+ "inputs": [
+  "717Official/annotation/PtremulaxPopulusalbaHAP1_717_v5.1.annotation_info.txt",
+  "717Official/annotation/PtremulaxPopulusalbaHAP1_717_v5.1.defline.txt",
+  "717Official/annotation/PtremulaxPopulusalbaHAP1_717_v5.1.protein_primaryTranscriptOnly.fa",
+  "717Official/annotation/PtremulaxPopulusalbaHAP2_716_v5.1.annotation_info.txt",
+  "717Official/annotation/PtremulaxPopulusalbaHAP2_716_v5.1.defline.txt",
+  "717Official/annotation/PtremulaxPopulusalbaHAP2_716_v5.1.protein_primaryTranscriptOnly.fa"
+ ],
+ "inputs_root": "the lab's shared reference folder",
+ "kegg": {
+  "service": "https://rest.kegg.jp",
+  "release": "Last update 2026/12/10",
+  "retrieved": "2026-12-10",
+  "dropped": "global and overview maps map011##, map012##"
+ },
+ "counts": {
+  "hap1": {
+   "genes_with_ko": 9991,
+   "genes_with_ec": 9944,
+   "genes_with_either": 15213,
+   "ko_from_annotation_column": 9946,
+   "ko_from_description_only": 45
+  },
+  "hap2": {
+   "genes_with_ko": 4770,
+   "genes_with_ec": 9754,
+   "genes_with_either": 12829,
+   "ko_from_annotation_column": 0,
+   "ko_from_description_only": 4770
+  }
+ },
+ "ko_numbers": 3319,
+ "ec_numbers": 1515,
+ "ko_with_a_pathway": 2334,
+ "ec_with_a_pathway": 1012,
+ "pathways": 443
+}
