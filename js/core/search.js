@@ -21,6 +21,7 @@ const PAGE = 40;
 export function whyLabel(w) {
   if (!w) return null;
   const fuzzy = w.kind === 'fuzzy' ? ' (closest spelling)' : '';
+  if (w.label) return w.label;
   if (w.field === 'Arabidopsis gene name, by homology') return `${w.token.toUpperCase()}: Arabidopsis gene name, by homology${fuzzy}`;
   if (['Arabidopsis locus', 'P. trichocarpa ortholog', 'gene name', 'domain accession', 'gene ID'].includes(w.field)) {
     return `${w.field}: ${w.token}${fuzzy}`;

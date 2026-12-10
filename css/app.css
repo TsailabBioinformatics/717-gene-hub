@@ -785,3 +785,8 @@ table.data.pt-table th.num { text-align: right; }
 .protcmp-mode .btn[aria-pressed="true"] { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--panel); }
 .protcmp-pre { max-height: 420px; }
 .protcmp-sum { margin: 0 0 8px; font-size: 15px; }
+
+/* Orthologs in other species (js/modules/orthologs.js) */
+.ortho-table td { vertical-align: top; }
+.ortho-ids { display: inline; line-height: 1.7; }
+.ortho-ids a, .ortho-ids > .mono { white-space: nowrap; font-size: 12px; }

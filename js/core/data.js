@@ -3,6 +3,7 @@
 // MIRRORS scripts/build_data.py:shard_of() EXACTLY. If you change one, change the other --
 // the build asserts the Python side against the real annotation, so this side is the one
 // that can drift silently.
+import { lookupReference, SPECIES_NAME } from './orthologs.js';
 
 const CHR_RE = /^PtXa(TreH|AlbH)\.(\d\d)G(\d+)$/;
 const SCAF_RE = /^PtXa(TreH|AlbH)\.T\d+$/;
@@ -500,6 +501,20 @@ export async function searchGenesRanked(query) {
     [alias.at[atKey], 'Arabidopsis locus']]) {
     for (const i of hits || []) {
       if (!boost.has(i)) { boost.set(i, 5e4); why.set(i, { field, token: q, kind: 'exact' }); }
+    }
+  }
+  // a gene ID from one of the ten reference species -> its 717 orthologs (syntenic or gene tree)
+  const ref = await lookupReference(query).catch(() => null);
+  if (ref) {
+    const pos = new Map(ids.map((id, i) => [id, i]));
+    for (const { species, genes } of ref.bySpecies) {
+      for (const g of genes) {
+        const i = pos.get(g);
+        if (i == null || boost.has(i)) continue;
+        boost.set(i, 4e4);
+        why.set(i, { field: 'ortholog', token: ref.id, kind: 'exact',
+          label: `${SPECIES_NAME[species] || species} ortholog: ${ref.id}` });
+      }
     }
   }
 

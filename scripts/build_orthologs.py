@@ -24,7 +24,10 @@ disturb, the shard patchers)
                                              one file per 717 chromosome. Each id carries a
                                              one-character tag: '=' both methods, 's'
                                              syntenic only, 't' gene tree only.
-  data/ortho/rev/<bucket>.json              {reference id: [717 gene ids]}  for search
+  data/ortho/rev/<bucket>.json              {reference id: [[species key, 717 gene ids...]]}
+                                             for search. The species is stored, not guessed:
+                                             RefSeq LOC ids are spelt alike in three species,
+                                             and organelle gene symbols (atpH) recur outright.
   data/ortho/meta.json                      species list, sources and counts
 
 Bucket = FNV-1a 32-bit hash of the upper-cased reference id, mod NBUCKET. js/core/orthologs.js
@@ -159,7 +162,7 @@ def main():
                 ids += [len(s), len(t)]
             rec[KEY[sp]] = ids
             for o in set(s) | set(t):
-                rev[fnv1a(o) % NBUCKET][o].add(g)
+                rev[fnv1a(o) % NBUCKET][(o, KEY[sp])].add(g)
         if rec:
             shards[g.split('G', 1)[0]][g] = rec    # PtXaTreH.01G000100 -> PtXaTreH.01
 
@@ -173,14 +176,16 @@ def main():
         with open(os.path.join(OUT, f'{key}.json'), 'w') as fh:
             json.dump(d, fh, separators=(',', ':'), sort_keys=True)
     for b in range(NBUCKET):
-        d = {o: sorted(gs) for o, gs in sorted(rev.get(b, {}).items())}
+        d = defaultdict(list)
+        for (o, key), gs in sorted(rev.get(b, {}).items()):
+            d[o].append([key] + sorted(gs))
         with open(os.path.join(OUT, 'rev', f'{b}.json'), 'w') as fh:
             json.dump(d, fh, separators=(',', ':'), sort_keys=True)
 
     meta = {
         'species': [{'id': sp, 'key': KEY[sp], 'label': lab, 'synteny': has, **counts[sp]} for sp, lab, has in SPECIES],
         'n_genes': len(genes), 'cap': CAP, 'nbucket': NBUCKET, 'shards': sorted(shards),
-        'n_reference_ids': sum(len(v) for v in rev.values()),
+        'n_reference_ids': len({o for v in rev.values() for o, _ in v}),
         'source': "GENESPACE 1.4.0 run 47798208 with OrthoFinder 2.5.5 (12-genome panel)",
     }
     with open(os.path.join(OUT, 'meta.json'), 'w') as fh:

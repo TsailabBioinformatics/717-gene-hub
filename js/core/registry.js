@@ -25,8 +25,9 @@ import scrubber from '../modules/scrubber.js';
 import promoter from '../modules/promoter.js';
 import about from '../modules/about.js';
 import sequence from '../modules/sequence.js';
+import orthologs from '../modules/orthologs.js';
 
-export const MODULES = [annotation, sequence, locus, mirror, scrubber, promoter, synteny, phylostrat,
+export const MODULES = [annotation, sequence, locus, mirror, scrubber, promoter, synteny, orthologs, phylostrat,
   duplayers, duplication, copies, dupheatmap, protein, expression, about];
 export const byId = (id) => MODULES.find((m) => m.id === id);
 
@@ -52,8 +53,8 @@ export const GENE_SECTIONS = [
     modules: ['duplayers', 'duplication', 'copies', 'dupheatmap'],
     blurb: 'Which events produced this gene, who its copies are, and how they diverged.' },
   { id: 'synteny', label: 'Synteny & position',
-    modules: ['synteny', 'mirror', 'locus'],
-    blurb: 'Syntelogs, the same locus on the other haplotype, and the neighborhood.' },
+    modules: ['synteny', 'orthologs', 'mirror', 'locus'],
+    blurb: 'Syntelogs, orthologs in ten other species, the same locus on the other haplotype, and the neighborhood.' },
   { id: 'expression', label: 'Expression',
     modules: ['expression', 'scrubber'],
     blurb: 'Where this gene is on, across 652 RNA-seq samples.' },
@@ -99,6 +100,7 @@ export const CARD_EVIDENCE = {
   relationship: [1, 'from the genome'],         // syntenic groups across the two haplotypes
   selection: [1, 'from the genome'],
   'panel-presence': [3, 'by homology'],         // OrthoFinder orthogroup membership
+  orthologs: [3, 'by homology'],                // syntenic anchors + OrthoFinder orthologues, ten species
   duplication: [1, 'from the genome'],          // also the merged Duplication card's stamp
   duplayers: [1, 'from the genome'],
   copies: [1, 'from the genome'],
