@@ -28,9 +28,11 @@ import sequence from '../modules/sequence.js';
 import transcripts from '../modules/transcripts.js';
 import orthologs from '../modules/orthologs.js';
 import coexpr from '../modules/coexpr.js';
+import plant from '../modules/plant.js';
+import synblock from '../modules/synblock.js';
 
 export const MODULES = [annotation, sequence, transcripts, locus, mirror, scrubber, promoter, synteny, orthologs, phylostrat,
-  duplayers, duplication, copies, dupheatmap, protein, expression, coexpr, about];
+  duplayers, duplication, copies, dupheatmap, protein, expression, plant, coexpr, synblock, about];
 export const byId = (id) => MODULES.find((m) => m.id === id);
 
 // ---------------------------------------------------------------------------------------
@@ -55,10 +57,10 @@ export const GENE_SECTIONS = [
     modules: ['duplayers', 'duplication', 'copies', 'dupheatmap'],
     blurb: 'Which events produced this gene, who its copies are, and how they diverged.' },
   { id: 'synteny', label: 'Synteny & position',
-    modules: ['synteny', 'orthologs', 'mirror', 'locus'],
+    modules: ['synteny', 'orthologs', 'mirror', 'locus', 'synblock'],
     blurb: 'Syntelogs, orthologs in ten other species, the same locus on the other haplotype, and the neighborhood.' },
   { id: 'expression', label: 'Expression',
-    modules: ['expression', 'scrubber', 'coexpr'],
+    modules: ['expression', 'plant', 'scrubber', 'coexpr'],
     blurb: 'Where this gene is on, across 652 RNA-seq samples.' },
   { id: 'predicted', label: 'Predicted & indirect',
     modules: ['promoter', 'protein', 'phylostrat'],
@@ -109,10 +111,12 @@ export const CARD_EVIDENCE = {
   copies: [1, 'from the genome'],
   dupheatmap: [1, 'measured here'],
   synteny: [1, 'from the genome'],
+  synblock: [1, 'from the genome'],            // GENESPACE syntenic anchors
   mirror: [1, 'from the genome'],
   locus: [1, 'from the genome'],
   'gene-model': [1, 'measured here'],           // RNA-seq junction support
   expression: [1, 'measured here'],             // also the merged Expression card's stamp
+  plant: [1, 'measured here'],                 // the Tissues table's means, drawn
   scrubber: [1, 'measured here'],
   coexpr: [1, 'measured here'],              // correlation over the 717 RNA-seq samples
   promoter: [3, 'predicted'],

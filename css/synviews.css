@@ -1,0 +1,58 @@
+/* Expression picture (gene card), syntenic block view (gene card) and the dot plot page. */
+
+/* ---- expression picture ---- */
+.pl-controls { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 0 0 8px; }
+.pl-switch { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pl-switch .cv-chip { font-family: var(--sans); }
+.pl-holder { max-width: 460px; }
+.pl-which { font-size: 12.5px; color: var(--ink-2); margin: 2px 0 4px; }
+.pl-svg { display: block; width: 100%; height: auto; }
+.pl-svg .pl-fill { stroke: var(--ink-2); stroke-width: 1; }
+.pl-svg .pl-root { fill: none; stroke-linecap: round; }
+.pl-svg .pl-vein { stroke: var(--ink-2); stroke-width: 0.8; opacity: .55; fill: none; }
+.pl-svg .pl-petiole, .pl-svg .pl-twig { stroke: var(--ink-3); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.pl-svg .pl-soil { fill: var(--panel-2); stroke: none; }
+.pl-svg .pl-ground { stroke: var(--line-2); stroke-width: 2; }
+.pl-svg .pl-leader { stroke: var(--ink-3); stroke-width: 0.8; fill: none; stroke-dasharray: 2 2; }
+.pl-svg .pl-label { font-family: var(--sans); font-size: 15px; fill: var(--ink); }
+.pl-svg .pl-name { fill: var(--ink-2); }
+.pl-svg .pl-val { font-family: var(--mono); font-size: 14px; }
+.pl-svg .pl-top .pl-name, .pl-svg .pl-top .pl-val { font-weight: 700; fill: var(--ink); }
+.pl-svg .pl-organ { cursor: pointer; outline: none; }
+.pl-svg .pl-organ.on .pl-fill, .pl-svg .pl-organ:focus-visible .pl-fill { stroke: var(--ink); stroke-width: 2.4; }
+.pl-svg .pl-organ.on .pl-root { filter: drop-shadow(0 0 1.5px var(--ink)); }
+.pl-scalewrap { display: flex; align-items: center; gap: 8px; max-width: 420px; }
+.pl-unit { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+.pl-scale { width: 100%; height: auto; display: block; }
+.pl-scale .pl-bar { stroke: var(--line-2); stroke-width: 1; }
+.pl-scale .pl-tick { stroke: var(--ink-2); stroke-width: 1; }
+.pl-scale .pl-tickl { font-family: var(--mono); font-size: 12px; fill: var(--ink); }
+.pl-readout { font-size: 13px; margin: 6px 0 0; min-height: 1.4em; }
+
+/* ---- syntenic block view ---- */
+.sb-holder { position: relative; width: 100%; }
+.sb-svg { display: block; max-width: 100%; height: auto; }
+.sb-svg text { font-family: var(--sans); font-size: 12px; fill: var(--ink); }
+.sb-svg .sb-name { font-weight: 600; }
+.sb-svg .sb-coord { font-family: var(--mono); font-size: 11px; fill: var(--ink-2); }
+.sb-svg .sb-axis { stroke: var(--line-2); stroke-width: 1.4; }
+.sb-svg .sb-gene { fill: var(--panel-2); stroke: var(--ink-3); stroke-width: 1; }
+.sb-svg .sb-gene.anch { fill: var(--accent-soft); stroke: var(--accent); }
+.sb-svg .sb-gene.focus { fill: var(--stamp); stroke: var(--stamp); }
+.sb-svg .sb-link { stroke: var(--ink-3); stroke-width: 0.9; opacity: .55; fill: none; }
+.sb-svg .sb-link.focus { stroke: var(--stamp); stroke-width: 2; opacity: 1; }
+.sb-svg a:focus-visible .sb-gene { stroke: var(--ink); stroke-width: 2; }
+.sb-note { font-size: 12.5px; margin: 6px 0 0; }
+.sb-table { font-size: 13px; }
+.sb-table td { vertical-align: top; }
+
+/* ---- dot plot page ---- */
+.dp-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 4px 0 12px; }
+.dp-controls label { font-size: 13.5px; color: var(--ink-2); }
+.dp-controls select { font: inherit; min-height: 36px; }
+.dp-wrap { position: relative; width: 100%; max-width: 860px; }
+.dp-canvas { display: block; width: 100%; touch-action: manipulation; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: crosshair; }
+.dp-tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line-2);
+  border-radius: 6px; padding: 5px 8px; font-size: 12.5px; box-shadow: 0 2px 8px rgba(0,0,0,.12); white-space: nowrap; z-index: 3; }
+.dp-picked { font-size: 13.5px; margin: 8px 0 0; min-height: 1.5em; }
+.dp-blocks td.num { font-family: var(--mono); }

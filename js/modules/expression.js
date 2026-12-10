@@ -3,7 +3,7 @@
 // 652-sample vector is a second fetch via loadExprVector(gene) -- see core/data.js.
 import { el, clear, fmt, pct } from '../core/dom.js';
 import { studyMeta } from '../core/cite.js';
-import { paperExpr, PAPER_TAU_HOW, TAU_SPECIFIC } from '../core/paper.js';
+import { paperExpr, PAPER_TAU_HOW, TAU_SPECIFIC, PAPER_TISSUES } from '../core/paper.js';
 import { browseHref } from '../core/browse.js';
 import { loadExprSamples, loadExprStudies, loadExprVector, loadCombatVector,
   loadContrasts } from '../core/data.js';
@@ -213,7 +213,6 @@ function contrastCard(g) {
   return card;
 }
 
-const PAPER_TISSUES = ['leaf_young', 'leaf', 'leaf_old', 'xylem', 'bark', 'root', 'stem', 'bud', 'catkin'];
 /** TPM to one decimal (thousands separated), so a column of means lines up. */
 const tpm = (v) => (v == null ? '–' : v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
 

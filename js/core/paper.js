@@ -32,6 +32,8 @@ export const TAU_SPECIFIC = 0.85;
 export const PAPER_TAU_HOW = 'τ over mean TPM in 9 tissue groups of the 222-sample reference panel, '
   + 'computed where at least one group mean reaches 5 TPM; a gene is counted tissue-specific at '
   + 'τ ≥ 0.85 with mean TPM ≥ 5';
+/** The 9 tissue groups of the reference panel, in panel order. */
+export const PAPER_TISSUES = ['leaf_young', 'leaf', 'leaf_old', 'xylem', 'bark', 'root', 'stem', 'bud', 'catkin'];
 /** The dissertation's expression summary on a gene record, or null. */
 export const paperExpr = (g) => (g && g.x && g.x.p) || null;
 export const paperTau = (g) => { const p = paperExpr(g); return p && p.tau != null ? p.tau : null; };

@@ -79,6 +79,8 @@ function overview(man) {
       'orthogroup-only outgroups). Classes follow the original five-way vocabulary. The panel '
       + 'lacks P. alba, one parent of this hybrid, so "Private" means no ortholog in the panel, '
       + 'not absent from every other genome.'),
+    el('p', {}, el('a', { href: '#/dotplot' }, 'Dot plot'),
+      ': HAP1 against HAP2 and each haplotype against P. trichocarpa, chromosome by chromosome.'),
     el('div', { class: 'stat-row' },
       el('div', { class: 'stat' }, el('div', { class: 'n' }, fmt(total)), el('div', { class: 'l' }, 'genes classified')),
       el('div', { class: 'stat' }, el('div', { class: 'n' }, fmt(man.summary.unstable)), el('div', { class: 'l' }, 'DIAMOND-sensitivity unstable')),

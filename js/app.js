@@ -22,6 +22,7 @@ import { searchResultsView, whyLabel } from './core/search.js';
 import { renderMap } from './modules/genomemap.js';
 import { pairView } from './modules/pair.js';
 import { karyotypeView } from './modules/karyotype.js';
+import { dotplotView } from './modules/dotplot.js';
 import { familyView } from './modules/family.js';
 import { statusView } from './modules/status.js';
 import { copiesView } from './modules/copies.js';
@@ -228,6 +229,7 @@ route(/^\/$/, async (navigation) => {
     ['#/list', 'Gene list', 'Paste a list of IDs; get a table, sequences and enriched terms.'],
     ['#/map', 'Genome map', 'Both haplotypes chromosome by chromosome, down to single genes.'],
     ['#/karyotype', 'Ancestral karyotype', 'Each gene placed on the ancestral eudicot karyotype.'],
+    ['#/dotplot', 'Dot plot', 'HAP1 against HAP2 and against P. trichocarpa, chromosome by chromosome.'],
     ['#/module/expression', 'Expression', `${fmt(e.n_samples)} samples from ${e.n_studies} curated studies.`],
     ['#/module/duplication', 'Duplication', 'Tandem arrays and whole-genome duplication partners.'],
     ['#/module/phylostrat', 'Gene age', 'Phylostrata and the lineage-specific gene set.'],
@@ -888,6 +890,14 @@ route(/^\/karyotype$/, async (navigation) => {
   const { setView, loading } = scopedView(navigation);
   loading('Reducing the ancestral karyotype\u2026');
   setView(await karyotypeView());
+  markNav();
+});
+
+// #/dotplot -- whole-genome dot plots from the syntenic anchors; its state is in the query.
+route(/^\/dotplot$/, async (navigation) => {
+  const { setView, loading } = scopedView(navigation);
+  loading('Loading the syntenic anchors\u2026');
+  setView(await dotplotView());
   markNav();
 });
 
