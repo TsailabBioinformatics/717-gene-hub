@@ -1,0 +1,40 @@
+{
+ "what": "For each gene, the 50 genes whose expression across the samples correlates most strongly with it (highest Pearson r).",
+ "basis": "Pearson correlation of log2(TPM + 1), raw TPM (not batch-corrected), kallisto on the combined HAP1 + HAP2 transcriptome; both haplotypes compared at once",
+ "n_samples": 652,
+ "rule": {
+  "min_tpm": 1.0,
+  "min_samples": 20,
+  "text": "TPM of at least 1 in at least 20 of the 652 samples (a parameter, not a published cutoff)"
+ },
+ "k": 50,
+ "n_genes": 63960,
+ "n_genes_included": 55921,
+ "n_included_hap1": 28148,
+ "n_included_hap2": 27773,
+ "record": {
+  "bytes_per_gene": 200,
+  "layout": "K x (uint16 position in index/genes.json, int16 r x 10000), little-endian",
+  "empty_position": 65535
+ },
+ "order": {
+  "first": "PtXaTreH.01G000100",
+  "last": "PtXaAlbH.19G108200",
+  "count": 63960
+ },
+ "source": {
+  "file": "combined_tpm_k21_rounded_20260814_study_sorted.csv",
+  "sha256": "b074774b38845927"
+ },
+ "sanity": {
+  "random_pairs_median_r": 0.213,
+  "random_pairs_p95_r": 0.671,
+  "first_neighbour_median_r": 0.912,
+  "fiftieth_neighbour_median_r": 0.81,
+  "genes_whose_allele_is_also_included": 49454,
+  "allele_among_the_50": 41337,
+  "tandem_array_genes_included": 10598,
+  "tandem_array_genes_with_a_mate_among_the_50": 3237
+ },
+ "built": "2026-12-10T13:43:32-0500"
+}

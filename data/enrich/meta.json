@@ -1,0 +1,75 @@
+{
+ "go": {
+  "label": "GO terms",
+  "haplotypes": [
+   "hap1",
+   "hap2"
+  ],
+  "genes_with_terms": {
+   "hap1": 29399,
+   "hap2": 29072
+  },
+  "n_terms": 6517,
+  "assignments": "lab-built per-gene GO assignments for the v5.1 annotation (the ones the gene page shows)",
+  "names_and_graph": "Gene Ontology go-basic.obo, release 2026-07-26",
+  "release": "2026-07-26",
+  "propagation": "each gene also counts toward every ancestor of its terms (is_a and part_of)",
+  "obsolete_and_missing": {
+   "direct_annotations": 426748,
+   "obsolete_replaced": 5180,
+   "obsolete_dropped": 10455,
+   "not_in_release": 0
+  },
+  "bytes": 7740484
+ },
+ "pfam": {
+  "label": "Pfam domains",
+  "haplotypes": [
+   "hap1"
+  ],
+  "genes_with_terms": {
+   "hap1": 26124,
+   "hap2": 0
+  },
+  "n_terms": 4004,
+  "assignments": "v5.1 annotation release (HAP1 only: the release left this column empty for every HAP2 gene)",
+  "names_and_graph": "Pfam release 39.0",
+  "terms_without_a_name": 29,
+  "bytes": 563531
+ },
+ "panther": {
+  "label": "PANTHER families",
+  "haplotypes": [
+   "hap1"
+  ],
+  "genes_with_terms": {
+   "hap1": 30267,
+   "hap2": 0
+  },
+  "n_terms": 4712,
+  "assignments": "v5.1 annotation release (HAP1 only: the release left this column empty for every HAP2 gene)",
+  "names_and_graph": "PANTHER 19.0 family names",
+  "terms_without_a_name": 20,
+  "bytes": 546674
+ },
+ "kog": {
+  "label": "KOG groups",
+  "haplotypes": [
+   "hap1"
+  ],
+  "genes_with_terms": {
+   "hap1": 11686,
+   "hap2": 0
+  },
+  "n_terms": 2470,
+  "assignments": "v5.1 annotation release (HAP1 only: the release left this column empty for every HAP2 gene)",
+  "names_and_graph": "NCBI KOG definitions",
+  "terms_without_a_name": 0,
+  "bytes": 380723
+ },
+ "order": {
+  "first": "PtXaTreH.01G000100",
+  "last": "PtXaAlbH.19G108200",
+  "count": 63960
+ }
+}
