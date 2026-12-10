@@ -1413,7 +1413,10 @@ for (const gid of ['PtXaAlbH.02G097300', 'PtXaTreH.12G041900']) {
       visible: [...nav.children].map((c) => c.tagName === 'DETAILS'
         ? c.querySelector('summary').textContent : c.textContent),
       hrefs: [...nav.querySelectorAll('a')].map((a) => a.getAttribute('href')),
-      inMenu: [...document.querySelectorAll('.navmenu-panel a')].map((a) => a.textContent),
+      inMenu: [...document.querySelectorAll('.navmenu:not([data-tools-menu]) .navmenu-panel a')].map((a) => a.textContent),
+      // The Tools tab lists the two companion sites (BLAST, genome browser), each opening in a new tab.
+      tools: [...document.querySelectorAll('[data-tools-menu] .navmenu-panel a')]
+        .map((a) => [a.dataset.tool, a.getAttribute('href'), a.target]),
       closedAtLoad: document.querySelector('.navmenu')?.open === false,
     };
   });
@@ -1436,7 +1439,8 @@ for (const gid of ['PtXaAlbH.02G097300', 'PtXaTreH.12G041900']) {
   }));
 
   const ok = !herrs.length && reachable && h.closedAtLoad
-    && h.visible.length === 8 && h.visible[0] === 'Home'
+    && h.visible.length === 9 && h.visible[0] === 'Home' && h.visible.includes('Tools')
+    && h.tools.length === 2 && h.tools.every(([k, href, t]) => k && /^https:\/\//.test(href) && t === '_blank')
     && h.visible.includes('Glossary') && h.visible.includes('Downloads')
     && h.visible[h.visible.length - 1] === 'About'
     && h.inMenu.length === 5 && h.inMenu[0] === 'Duplication'
@@ -1445,6 +1449,7 @@ for (const gid of ['PtXaAlbH.02G097300', 'PtXaTreH.12G041900']) {
   console.log(`\n### header:grouped-tabs-stay-reachable  ${ok ? 'OK' : 'FAIL'}`);
   console.log(`   ${h.visible.length} visible: ${h.visible.join(' | ')}`);
   console.log(`   Layers holds: ${h.inMenu.join(', ')}; all ${wantHrefs.length} destinations reachable: ${reachable}`);
+  console.log(`   Tools holds: ${h.tools.map((t) => t[0]).join(', ')}`);
   console.log(`   choosing one -> ${after.hash}, group marked: ${after.groupOn}, menu closed: ${after.closed}`);
   herrs.forEach((e) => console.log('   !! ' + e));
   await hp.close();
