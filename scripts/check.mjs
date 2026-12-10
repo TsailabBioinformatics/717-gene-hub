@@ -1934,7 +1934,10 @@ for (const [name, gid, want] of [
     // The contact address is published on purpose (About, 2026-10-13); nothing else may name a person.
     // Likewise the names of the downloadable tables (717_genes.csv ...), which begin with the clone's
     // number and would otherwise read as an analysis-folder name.
-    const m = INTERNAL.exec(t.replace(/Chen\.Hsieh@uga\.edu/g, '<contact>').replace(/\b717_[A-Za-z_]+\.csv\b/g, '<table>'));
+    // The genome paper's author list on Downloads ends with the senior author's initials, Tsai CJ,
+    // which the CJ pattern would read as an internal name; only that exact citation form is exempt.
+    const m = INTERNAL.exec(t.replace(/Chen\.Hsieh@uga\.edu/g, '<contact>').replace(/\b717_[A-Za-z_]+\.csv\b/g, '<table>')
+      .replace(/\bSchmutz J, Tsai CJ \(2023\)/g, '<citation>'));
     if (m) hits.push(`${r}: "${t.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\n/g, ' ')}"`);
     // Developer and provenance vocabulary (2026-10-20). The status page is the build's own check
     // log, reachable by address but linked from nowhere, so it is exempt.
