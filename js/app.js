@@ -148,7 +148,10 @@ function initSearch() {
     const q = input.value.trim();
     if (active >= 0 && o[active]) { o[active].click(); return; }
     const id = normalizeQuery(q);
-    if (/^PtXa(Tre|Alb)H\.\w+$/.test(id)) { open('#/gene/' + id); return; }
+    // A transcript ID (PtXaTreH.05G186800.2) opens its gene with the transcript kept in the
+    // address, so the Transcripts card can point at it.
+    const tx = (q.match(/^ptxa(tre|alb)h\.\w+\.(\d+)(\.p)?$/i) || [])[2];
+    if (/^PtXa(Tre|Alb)H\.\w+$/.test(id)) { open('#/gene/' + id + (tx ? '.' + tx : '')); return; }
     if (q.length < 3) return invalidateAndClose();
     // One unambiguous hit opens; anything else goes to the comparison page.
     if (lastQuery === q && lastTotal === 1) { const a = hits.querySelector('a[href^="#/gene/"]'); if (a) { a.click(); return; } }
@@ -767,7 +770,10 @@ route(/^\/gene\/(.+)$/, async (rawId, navigation) => {
           el('dd', {}, g.gs.ex === 1 ? el('span', {}, el('strong', {}, 'single exon'),
               el('span', { class: 'muted' }, ' · intronless'))
             : el('span', {}, `${g.gs.ex} exons`,
-                g.gs.in != null ? el('span', { class: 'muted' }, ` · ${g.gs.in} introns`) : null))] : []))));
+                g.gs.in != null ? el('span', { class: 'muted' }, ` · ${g.gs.in} introns`) : null))] : []),
+        ...(g.tx ? [el('dt', {}, 'Transcripts'),
+          el('dd', {}, g.tx[2] === 1 ? 'one' : el('span', {}, `${g.tx[2]} `,
+            el('span', { class: 'muted' }, '· primary one described on this page'))) ] : []))));
   navigation?.track?.(cards);
 
   if (g.org) {

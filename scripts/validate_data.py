@@ -1003,6 +1003,31 @@ def main():
         check("every gene has its sequences, the ranges tile each file, and sampled CDS translate to their proteins",
               not seq_bad, "; ".join(seq_bad[:4]))
 
+        # Transcripts: every gene points into its haplotype's transcript file, the ranges tile
+        # it, each gene has exactly one primary transcript listed first, and the count on the
+        # record matches the decoded list (build_transcripts.py rebuilds the sequences).
+        tx_bad = []
+        for hap in ("hap1", "hap2"):
+            path = os.path.join(ROOT, "data", "tx", f"tx_{hap}.gzb")
+            if not os.path.exists(path):
+                tx_bad.append(f"{path} missing"); continue
+            blob = open(path, "rb").read()
+            spans = sorted((rec.get("tx") or [None, None, None])[0:3] + [gid] for gid, (h, _, rec) in genes.items() if h == hap)
+            if any(s[0] is None for s in spans):
+                tx_bad.append(f"{hap}: {sum(s[0] is None for s in spans)} genes without tx"); continue
+            pos = 0
+            for off, n, k, gid in spans:
+                if off != pos:
+                    tx_bad.append(f"{hap}: gap or overlap at {gid}"); break
+                pos = off + n
+                t = json.loads(_z.decompress(blob[off:off + n], 31))
+                if len(t) != k or not t[0].get("p") or sum(1 for x in t if x.get("p")) != 1:
+                    tx_bad.append(f"{gid}: transcript list does not match its record or has no single primary first")
+            if pos != len(blob):
+                tx_bad.append(f"{hap}: ranges end at {pos}, file is {len(blob)} bytes")
+        check("every gene has its transcripts, the ranges tile each file, and each gene has one primary transcript first",
+              not tx_bad, "; ".join(tx_bad[:4]))
+
         # Gene-age cross-checks: only on candidates, every candidate has one, found is within
         # ran, and the HAP1-only checks never appear as run on a HAP2 gene.
         xc_bad = []

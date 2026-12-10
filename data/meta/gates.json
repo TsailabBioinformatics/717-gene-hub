@@ -1,6 +1,6 @@
 {
  "data_version": "0.22.1",
- "n_checks": 105,
+ "n_checks": 106,
  "n_failed": 0,
  "checks": [
   {
@@ -296,7 +296,7 @@
   {
    "name": "no embargoed LSG candidate label in any published file",
    "ok": true,
-   "detail": "1489 text files"
+   "detail": "1483 text files"
   },
   {
    "name": "ancestral karyotype counts match the placement coverage, per haplotype",
@@ -440,6 +440,11 @@
   },
   {
    "name": "every gene has its sequences, the ranges tile each file, and sampled CDS translate to their proteins",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every gene has its transcripts, the ranges tile each file, and each gene has one primary transcript first",
    "ok": true,
    "detail": ""
   },

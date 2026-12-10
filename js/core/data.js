@@ -295,7 +295,17 @@ export async function loadSequences(gene) {
       : 'is not a sequence record'));
 }
 
-export const loadExprBucket = (bucketKey) => fetchJSON(`data/expr/buckets/${bucketKey}.json`);
+/** Every transcript of one gene: exons, coding part, lengths (data/tx, one range read).
+ *  Primary first. See scripts/build_transcripts.py for the fields. */
+export async function loadTranscripts(gene) {
+  if (!gene || !gene.tx) return null;
+  const hap = gene.id.startsWith('PtXaTreH') ? 'hap1' : 'hap2';
+  return fetchRangeJSON(`data/tx/tx_${hap}.gzb`, gene.tx[0], gene.tx[1], (j) =>
+    (Array.isArray(j) && j.length === gene.tx[2] && j.every((t) => Number.isInteger(t.n) && Array.isArray(t.x) && t.x.length)
+      && j[0].p === 1 ? null : 'is not a transcript list'));
+}
+
+export const loadExprBucket =(bucketKey) => fetchJSON(`data/expr/buckets/${bucketKey}.json`);
 
 /** Full 652-sample vector for one gene, fetched on demand (the gene shard only carries the
  *  tissue-baseline summary, not the vector -- see docs/EXPRESSION_DESIGN.md). */

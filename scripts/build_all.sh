@@ -69,6 +69,7 @@ STAGES=(
   "repo|patch_gene_age_crosscheck.py|patch_lsg_qc.py,patch_dissertation_layer.py|gene-age cross-checks on every candidate (never part of the call)"
   "repo|patch_dup_crosscheck.py|patch_syntelog_categories.py,patch_dissertation_layer.py|tandem cross-checks against published callers (never part of the call)"
   "sapelo2|build_sequences.py|build_data.py|protein, CDS, transcript and genomic span for every gene (Phytozome v5.1)"
+  "sapelo2|build_transcripts.py|build_sequences.py|every transcript of every gene: exons, coding part, lengths (Phytozome v5.1)"
   "sapelo2|build_search.py|build_annotation.py,patch_dissertation_layer.py|search index from the finished records, with Arabidopsis symbols (Araport11)"
 
   "onedrive|build_combat.py|build_expression.py|ComBat-seq view"

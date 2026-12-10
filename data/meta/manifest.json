@@ -1965,6 +1965,75 @@
   "scored_pairs": 15710
  },
  "tier": "public",
+ "transcripts": {
+  "fields": {
+   "c": "first and last coding base, offsets from gene start",
+   "lc": "CDS length (nt)",
+   "lp": "protein length (aa, no stop)",
+   "lt": "transcript length (nt)",
+   "n": "transcript number",
+   "p": "1 on the primary transcript",
+   "ph": "5' coding phase when not 0",
+   "x": "exons as [offset from gene start, length], genomic order"
+  },
+  "haplotypes": {
+   "hap1": {
+    "bytes": 4220745,
+    "genes": 32137,
+    "genes_with_alternatives": 13084,
+    "transcripts": 65042
+   },
+   "hap2": {
+    "bytes": 4197750,
+    "genes": 31823,
+    "genes_with_alternatives": 13047,
+    "transcripts": 65212
+   }
+  },
+  "sources": {
+   "hap1_cds": {
+    "file": "PtremulaxPopulusalbaHAP1_717_v5.1.cds.fa",
+    "sha256": "7fdbd650287283f11e6e8b6a43fb64bbbbb634bc983a94943e46174280a137b5"
+   },
+   "hap1_gff": {
+    "file": "PtremulaxPopulusalbaHAP1_717_v5.1.gene_exons.gff3",
+    "sha256": "cce50f5bf4cbd064a40846c033ee4ef942cae188f4a821b10bcde37d192e8801"
+   },
+   "hap1_primary": {
+    "file": "PtremulaxPopulusalbaHAP1_717_v5.1.transcript_primaryTranscriptOnly.fa",
+    "sha256": "d874a8102e204cf6f4b0aa89a14f4fb13e1d3201636dee74fabab4c8112cf24d"
+   },
+   "hap1_protein": {
+    "file": "PtremulaxPopulusalbaHAP1_717_v5.1.protein.fa",
+    "sha256": "1b55bf46965bd8b90f74427503cab563de8a0ef14d8980e5639aa7d666866e7f"
+   },
+   "hap1_transcript": {
+    "file": "PtremulaxPopulusalbaHAP1_717_v5.1.transcript.fa",
+    "sha256": "4b30a358dc82983d81193e61109b73fa93ee907377ff9f09adfd6fd48d5fcd51"
+   },
+   "hap2_cds": {
+    "file": "PtremulaxPopulusalbaHAP2_716_v5.1.cds.fa",
+    "sha256": "b346a6aa3f810aec315036732e13b8167936b93f35ab30c97c3131287a0aa738"
+   },
+   "hap2_gff": {
+    "file": "PtremulaxPopulusalbaHAP2_716_v5.1.gene_exons.gff3",
+    "sha256": "44c6bfee24042c971095d2db2dbaf8da014addbc5bf242735482ebe5a658b96e"
+   },
+   "hap2_primary": {
+    "file": "PtremulaxPopulusalbaHAP2_716_v5.1.transcript_primaryTranscriptOnly.fa",
+    "sha256": "3fc61859a6403940d2d54e2e58b90ca39e9230d7d9acda70e16afad2b3ffb059"
+   },
+   "hap2_protein": {
+    "file": "PtremulaxPopulusalbaHAP2_716_v5.1.protein.fa",
+    "sha256": "9b5173228f97730462d0c69177f382119ec1f650c285479b5aa6502f24f3c259"
+   },
+   "hap2_transcript": {
+    "file": "PtremulaxPopulusalbaHAP2_716_v5.1.transcript.fa",
+    "sha256": "5722e24f8b7a8400c6a2065d64b25db99979f186b14713f46b14d2ec806e90ea"
+   }
+  },
+  "what": "every transcript of every gene (exons, coding part, lengths) from the Phytozome v5.1 annotation; sequences are rebuilt on the page from the genomic span in data/seq"
+ },
  "wgd_combined_call": {
   "canonical": "master_duplication_table_v9 (v8 rule 5c + dS resolution) remains the atlas's called class. The combined call is shown beside it as a proposed correction, NOT applied upstream as of 2026-09-16.",
   "genes_disagreeing_with_v9": 1355,
