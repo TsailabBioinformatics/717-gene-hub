@@ -785,3 +785,40 @@ table.data.pt-table th.num { text-align: right; }
 .protcmp-mode .btn[aria-pressed="true"] { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--panel); }
 .protcmp-pre { max-height: 420px; }
 .protcmp-sum { margin: 0 0 8px; font-size: 15px; }
+
+/* Transcripts card: one row per transcript, primary marked, the asked-for one highlighted.
+   The drawing is sized to the screen when drawn (transcripts.js), so no min-width here. */
+.tx-intro { margin: 0 0 8px; }
+.tx-svg { display: block; width: 100%; height: auto; }
+.tx-svg .tx-lab { font: 13px var(--mono); fill: var(--ink); }
+.tx-svg .tx-prim { font: 11px var(--sans); fill: var(--accent-ink); }
+.tx-svg .tx-intron { stroke: var(--ink-3); stroke-width: 1.2; }
+.tx-svg .tx-utr { fill: var(--panel); stroke: var(--ink-3); stroke-width: 1; }
+.tx-svg .tx-cds { fill: var(--ink-3); stroke: var(--ink-3); stroke-width: 1; }
+.tx-svg .primary .tx-cds { fill: var(--accent); stroke: var(--accent); }
+.tx-svg .primary .tx-utr { stroke: var(--accent); }
+.tx-svg .tx-hilite { fill: var(--accent-soft); }
+.tx-svg .tx-axis { stroke: var(--line-2); }
+.tx-svg .tx-tick { font: 11px var(--sans); fill: var(--ink-2); }
+.tx-table-wrap { overflow-x: auto; max-width: 100%; margin-top: 10px; }
+.tx-table td { vertical-align: middle; }
+.tx-table td.num { white-space: nowrap; }
+.tx-table tr.asked td { background: var(--accent-soft); }
+.tx-badge { margin-left: 6px; }
+.tx-links { text-align: right; }
+.tx-link { display: inline-block; margin-left: 12px; padding: 6px 0; font-size: 13.5px; white-space: nowrap; }
+.tx-link[aria-disabled] { opacity: .5; pointer-events: none; }
+.tx-dl { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tx-dl .btn { min-height: 34px; }
+/* On a phone each transcript becomes a short block: ID, then its numbers, then its links. */
+@media (max-width: 620px) {
+  .tx-table thead { display: none; }
+  .tx-table, .tx-table tbody, .tx-table tr { display: block; width: 100%; }
+  .tx-table tr { padding: 8px 4px; border-bottom: 1px dashed var(--line-2); }
+  .tx-table tr.asked { background: var(--accent-soft); }
+  table.data.tx-table td { display: inline-block; border: 0; padding: 2px 10px 2px 0; text-align: left; }
+  table.data.tx-table td:first-child { display: block; }
+  .tx-table td[data-label]::before { content: attr(data-label) " "; font-family: var(--sans); color: var(--ink-2); font-size: 12px; }
+  table.data.tx-table td.tx-links { display: block; text-align: left; }
+  .tx-link { margin: 0 14px 0 0; padding: 8px 0; }
+}
