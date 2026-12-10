@@ -50,7 +50,9 @@ def allowed(rel: Path) -> bool:
     if parts[0] == "css":
         return rel.suffix == ".css"
     if parts[0] == "js":
-        return rel.suffix == ".js" or posix == "js/vendor/3dmol/LICENSE"
+        return (rel.suffix == ".js" or posix == "js/vendor/3dmol/LICENSE"
+                # Kalign and FastTree run in the browser as WebAssembly (js/vendor/biowasm/README)
+                or (posix.startswith("js/vendor/biowasm/") and rel.suffix == ".wasm"))
     if parts[0] == "data":
         return rel.suffix in {".json", ".gz", ".gzb"}
     if parts[0] == "downloads":

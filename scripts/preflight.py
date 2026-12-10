@@ -48,6 +48,9 @@ SOURCES = {
         for k in ('transcript', 'cds', 'protein')],
     "cross-species synteny (own GENESPACE run)": [
         roots.path('scratch', 'ms2_genespace/workdir_local_47798208/syntenicHits/Ptrichocarpa_vs_Ptrxalhap1.synHits.txt.gz')],
+    "reference-species orthologs (same run, OrthoFinder orthologues)": [
+        roots.path('scratch', 'ms2_genespace/workdir_local_47798208/results/Ptrxalhap1__v__Athaliana.tsv'),
+        roots.path('scratch', 'ms2_genespace/workdir_local_47798208/syntenicHits/Ptrxalhap2_vs_Athaliana.synHits.txt.gz')],
 }
 
 def main():

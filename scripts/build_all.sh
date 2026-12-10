@@ -44,6 +44,7 @@ STAGES=(
   "sapelo2|build_duplication.py|build_data.py|duplication (paralog dS)"
   "sapelo2|build_layers.py|build_data.py|external genome-wide layers"
   "sapelo2|build_crossspecies.py|build_data.py|cross-species orthologs"
+  "sapelo2|build_orthologs.py|build_data.py|orthologs in ten reference species (syntenic and gene tree) and their search index"
   "sapelo2|patch_gene_model.py|build_data.py|RNA-seq intron and split-model evidence"
   "sapelo2|patch_structure.py|build_layers.py|ESMFold C-alpha structure buckets"
 
