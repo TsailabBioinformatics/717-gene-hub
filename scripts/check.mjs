@@ -3648,6 +3648,57 @@ for (const gid of ['PtXaTreH.10G047000', 'PtXaTreH.01G000700', 'PtXaTreH.01G0001
   errs.forEach((e) => console.log('   !! ' + e));
 }
 
+// Orthologs in other species and the protein alignment / tree (2026-12). The gene card lists ten
+// species with the two methods in separate columns; a reference-species ID typed into search lands
+// on its 717 orthologs (positive control: emptying the reverse-index bucket must make that fail);
+// the descent group page aligns its members and draws one leaf per protein, with no request to
+// another site for the programs.
+{
+  async function ask(p, q) {
+    await p.fill('#q', '');
+    await p.fill('#q', q);
+    await p.waitForSelector(`#hits[data-query="${q}"]`, { timeout: 20000 }).catch(() => {});
+    return p.evaluate(() => [...document.querySelectorAll('#hits [role=option]')].map((a) => a.textContent.trim()));
+  }
+  const errs = [];
+  const watch = (p) => { p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); }); };
+  const p = await browser.newPage({ viewport: { width: 1180, height: 900 } });
+  watch(p);
+  const offsite = [];
+  p.on('request', (r) => { if (/biowasm\.com/.test(r.url())) offsite.push(r.url()); });
+  await p.goto(base + '/#/gene/PtXaTreH.10G150700', { waitUntil: 'networkidle' });
+  await p.waitForSelector('[data-card=orthologs] .ortho-table', { timeout: 20000 }).catch(() => {});
+  const card = await p.evaluate(() => {
+    const rows = [...document.querySelectorAll('[data-card=orthologs] tbody tr')];
+    const pt = rows.find((r) => r.getAttribute('data-ortho-species') === 'Ptrichocarpa');
+    return { n: rows.length, ptSyn: pt ? pt.cells[1].textContent : '', ptTree: pt ? pt.cells[2].textContent : '',
+      os: (rows.find((r) => r.getAttribute('data-ortho-species') === 'Osativa') || { cells: [{}, { textContent: '' }] }).cells[1].textContent };
+  });
+  const okCard = card.n === 10 && /Potri\.010G182500/.test(card.ptSyn) && /Potri\.010G182500/.test(card.ptTree) && /not compared/.test(card.os);
+  const vit = await ask(p, 'VIT_213s0067g02160');
+  const okSearch = vit.some((o) => /^PtXaTreH\.10G150700/.test(o) && /Vitis vinifera ortholog: VIT_213s0067g02160/.test(o));
+  await p.goto(base + '/#/family/PtXaTreH.08G070200', { waitUntil: 'networkidle' });
+  await p.waitForSelector('[data-msa-run]', { timeout: 20000 }).catch(() => {});
+  const want = await p.evaluate(() => Number((document.querySelector('[data-msa-run]')?.textContent.match(/Align (\d+)/) || [])[1]));
+  await p.click('[data-msa-run]').catch(() => {});
+  await p.waitForFunction(() => /aligned over|Could not/.test(document.querySelector('[data-msa-status]')?.textContent || ''), null, { timeout: 90000 }).catch(() => {});
+  const leaves = await p.$$eval('[data-tree-leaf]', (ls) => ls.length);
+  const okTree = want >= 3 && leaves === want && offsite.length === 0;
+  await p.close();
+  // positive control: the same search against an emptied reverse-index bucket must not find it
+  const pc = await browser.newPage({ viewport: { width: 1180, height: 900 } });
+  await pc.route('**/data/ortho/rev/*.json*', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  await pc.goto(base + '/#/', { waitUntil: 'networkidle' });
+  const ctrl = (await ask(pc, 'VIT_213s0067g02160')).some((o) => /Vitis vinifera ortholog/.test(o));
+  await pc.close();
+  const parts = { okCard, okSearch, okTree, controlFails: !ctrl };
+  const ok = !errs.length && Object.values(parts).every(Boolean);
+  if (!ok) failures++;
+  console.log(`\n### orthologs:card-search-tree  ${ok ? 'OK' : 'FAIL'}  ${Object.entries(parts).filter(([, v]) => !v).map(([k]) => k).join(' ') || 'all parts'}  (${leaves} leaves)`);
+  if (!ok) console.log(`   card ${JSON.stringify(card)} | search ${vit.slice(0, 2).join(' || ')} | offsite ${offsite.length}`);
+  errs.forEach((e) => console.log('   !! ' + e));
+}
+
 await browser.close();
 console.log(`\n${failures ? `${failures} CHECK(S) FAILED` : 'ALL CHECKS PASSED'}`);
 process.exit(failures ? 1 : 0);
