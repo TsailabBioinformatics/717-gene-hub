@@ -32,47 +32,76 @@
  "inputs_root": "the lab's shared reference folder",
  "tool": "diamond version 2.1.12",
  "method": {
-  "identical": "reciprocal best DIAMOND blastp hit (highest bit score each way, -k 5), same chromosome, identical protein",
-  "protein": "reciprocal best DIAMOND blastp hit, same chromosome name, any identity",
-  "place": "v4.1 only, chromosomes of identical length in assemblies v4.0 and v5.0; no reciprocal best hit; exactly one v5.1 gene on the same strand overlapping at least half of the longer of the two"
+  "identical": "same protein sequence, same chromosome; ties between copies broken by position (same place on an unchanged chromosome, else copy order when old and new copy counts are equal)",
+  "protein": "reciprocal best DIAMOND blastp hit (highest bit score each way, -k 5, ties not used), same chromosome name, proteins differ",
+  "place": "v4.1 only, chromosomes of identical length in assemblies v4.0 and v5.0; proteins differ and are not each other's best match; same coordinates and strand, or exactly one v5.1 gene on the same strand overlapping at least half of the longer of the two",
+  "order_of_rules": "on unchanged chromosomes position is decided first and the tier records what the proteins say; elsewhere sequence identity first, then reciprocal best hit"
  },
  "counts": {
   "v3_hap1": {
    "old_genes": 33163,
-   "protein": 20215,
-   "identical": 8195,
-   "rbh_other_chromosome": 139,
+   "chromosomes_identical_in_both_assemblies": 0,
+   "chromosomes_reversed": 0,
+   "protein": 20076,
+   "best_hit_not_reciprocal": 3198,
+   "identical": 8306,
+   "best_hit_tied": 485,
+   "identical_by_copy_order": 99,
+   "no_protein_hit": 934,
+   "rbh_other_chromosome": 88,
+   "identical_copies_unresolved": 76,
+   "same_coordinates_checked": 0,
+   "v5_genes_reached": 28382,
    "place": 0,
-   "unmatched": 4753
+   "unmatched": 4781
   },
   "v3_hap2": {
    "old_genes": 33071,
-   "rbh_other_chromosome": 113,
-   "protein": 20220,
-   "identical": 8045,
+   "chromosomes_identical_in_both_assemblies": 0,
+   "chromosomes_reversed": 0,
+   "protein": 20093,
+   "no_protein_hit": 872,
+   "best_hit_tied": 501,
+   "best_hit_not_reciprocal": 3254,
+   "identical": 8163,
+   "identical_copies_unresolved": 123,
+   "identical_by_copy_order": 99,
+   "rbh_other_chromosome": 65,
+   "same_coordinates_checked": 0,
+   "v5_genes_reached": 28256,
    "place": 0,
-   "unmatched": 4806
+   "unmatched": 4815
   },
   "v4_hap1": {
    "old_genes": 32151,
-   "identical": 31121,
-   "protein": 367,
-   "rbh_other_chromosome": 26,
-   "place": 391,
    "chromosomes_identical_in_both_assemblies": 36,
-   "unmatched": 272
+   "chromosomes_reversed": 0,
+   "identical": 31459,
+   "protein": 364,
+   "place": 61,
+   "best_hit_tied": 23,
+   "best_hit_not_reciprocal": 188,
+   "no_protein_hit": 49,
+   "best_match_already_placed": 1,
+   "identical_copies_unresolved": 5,
+   "rbh_other_chromosome": 1,
+   "same_coordinates_checked": 29210,
+   "v5_genes_reached": 31884,
+   "unmatched": 267
   },
   "v4_hap2": {
    "old_genes": 31823,
-   "identical": 31473,
-   "rbh_other_chromosome": 33,
-   "place": 350,
    "chromosomes_identical_in_both_assemblies": 21,
+   "chromosomes_reversed": 0,
+   "identical": 31823,
+   "same_coordinates_checked": 31823,
+   "v5_genes_reached": 31823,
    "protein": 0,
+   "place": 0,
    "unmatched": 0
   }
  },
  "ptri_genes_with_older_names": 25579,
  "ptri_older_names": 47083,
- "seconds": 83
+ "seconds": 18
 }

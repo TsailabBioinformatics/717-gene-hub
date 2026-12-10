@@ -79,11 +79,13 @@ export async function searchResultsView(query) {
     if (i != null) rowOf.set(id, facetRow(facets, i));
   }
 
-  sub.replaceChildren(`Comparing matches for `, el('span', { class: 'mono' }, `"${query}"`), '.',
+  // replaceChildren() would print a null as the text "null", so the unused notes are dropped.
+  sub.replaceChildren(...[`Comparing matches for `, el('span', { class: 'mono' }, `"${query}"`), '.',
     corrected.length ? el('span', { class: 'muted' }, ` Close spellings used: ${corrected.map(([w, x]) => `${w} → ${x}`).join(', ')}.`) : null,
     partial ? el('span', { class: 'muted' }, missing.length
       ? ` No gene matches every word (not found anywhere: ${missing.join(', ')}); genes matching the others are listed.`
-      : ' No single gene matches every word; genes are listed by how many of the words they match.') : null);
+      : ' No single gene matches every word; genes are listed by how many of the words they match.') : null,
+  ].filter((x) => x != null));
   // A match through an earlier gene ID says how that ID was tied to this gene.
   if ([...whyOf.values()].some((w) => w && w.field === 'earlier ID')) {
     const meta = await loadOldIdMeta().catch(() => null);
@@ -93,10 +95,14 @@ export async function searchResultsView(query) {
         el('p', { style: 'margin:0 0 6px' }, 'No table linking the earlier 717 annotations (v3.1 and v4.1) to v5.1 was published, '
           + 'so the hub matched each earlier gene by its protein (the longest transcript) and its place on the chromosome:'),
         el('ul', { style: 'margin:0 0 6px;padding-left:18px' },
-          el('li', {}, el('strong', {}, 'identical protein: '), 'each is the other\u2019s best protein match, on the same chromosome, with the same protein sequence.'),
-          el('li', {}, el('strong', {}, 'best reciprocal protein match: '), 'each is the other\u2019s best protein match, on the same chromosome; the proteins differ.'),
+          el('li', {}, el('strong', {}, 'identical protein: '), 'the same protein sequence on the same chromosome. '
+            + 'Where neighboring copies share one protein, the copy at the same place is chosen, or the copies are paired in chromosome order; '
+            + 'if the old and new copy numbers differ, the ID is not linked.'),
+          el('li', {}, el('strong', {}, 'best reciprocal protein match: '), 'each is the other\u2019s single best protein match, on the same chromosome; the proteins differ.'),
           el('li', {}, el('strong', {}, 'same place on the chromosome: '), 'v4.1 only, on chromosomes that did not change between the two assemblies: '
-            + 'no protein match, but the two genes overlap by at least half their length on the same strand, and no other gene does.')),
+            + 'the proteins differ and are not each other\u2019s best match, but the two genes sit at the same coordinates, '
+            + 'or overlap by at least half their length on the same strand and no other gene does.')),
+        el('p', { class: 'muted', style: 'margin:0 0 6px' }, 'On those unchanged v4.1 chromosomes the place is decided first and the label says what the proteins show.'),
         el('p', { class: 'muted', style: 'margin:0' }, 'An earlier ID that meets none of these is not linked. ',
           `${meta.earlier_ids.toLocaleString('en-US')} earlier IDs lead to ${meta.hub_genes_reached.toLocaleString('en-US')} genes. `
           + 'Older P. trichocarpa names are translated with Phytozome\u2019s own synonym table, then to this hub\u2019s orthologs.')), card);

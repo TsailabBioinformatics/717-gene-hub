@@ -63,12 +63,17 @@ available to ask.
 - **Licence: PLACEHOLDER.** No licence has been chosen for the hub's own data, and the public
   pages deliberately do not name one. When the lab decides, update README.md, the Downloads page
   and the Data access page together (see TODO.md).
-- **Whole-genome files** (genome, GFF3, protein, CDS and transcript FASTA for both haplotypes)
-  are hosted on the companion genome browser site, not here. `scripts/build_genome_files.py`
-  reads their sizes and SHA-256 checksums from that site; run it after those files change.
+- **Whole-genome files** (genome FASTA in two parts per haplotype, gene and repeat GFF3) are the
+  files the companion genome browser site already serves under `data/genome/` and `data/tracks/`;
+  nothing is copied here. `scripts/build_genome_files.py` reads the browser's `parts.json` and
+  hashes every file (live site by default, or a local copy with `GENOME_FILES_BASE`); run it
+  whenever the browser site rebuilds those files, and check that the hashes match the live site.
+  Whole-genome protein, CDS and transcript FASTA are not offered; per-gene and per-list FASTA is.
 - **Earlier gene IDs** (717 v3.1 and v4.1, older P. trichocarpa names): matched once by
   `scripts/make_old_ids_source.py` (a cluster job, about two minutes), then indexed by
-  `scripts/build_old_ids.py`. The method is in `sources/old_ids.provenance.json`.
+  `scripts/build_old_ids.py`. The method is in `sources/old_ids.provenance.json`. The source script
+  refuses to write if any v4.1 gene with the same coordinates as a v5.1 gene on an unchanged
+  chromosome points elsewhere, or if two earlier IDs claim one gene in the identical tier.
 - **KEGG pathway links**: `scripts/make_kegg_source.py` reads the annotation and KEGG's public
   service (the retrieval date is recorded); `scripts/build_kegg.py` writes the per-gene files.
   Refresh it when KEGG renames or adds pathways; nothing else depends on it.

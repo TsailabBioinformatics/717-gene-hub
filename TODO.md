@@ -18,7 +18,7 @@ an issue, or tell the Tsai lab.
 ## Housekeeping
 - [ ] **Licence for the hub's own data: PLACEHOLDER, not decided.** The Downloads and Data access pages state no licence on purpose. The lab chooses one (the README says CC BY 4.0 is intended at publication); then add it to README, the Downloads page and the Data access page.
 - [ ] Tag each release in the repository (for example `v0.22.1`) so a script can pin a data version by name rather than by commit.
-- [ ] Rerun `scripts/build_genome_files.py` once the genome browser site posts its download files, so the Downloads page shows their sizes and checksums.
+- [ ] Once the genome browser site is live, rerun `scripts/build_genome_files.py` against it (no `GENOME_FILES_BASE`) and confirm the checksums are unchanged.
 - [ ] When the 717 Gene Hub paper is on bioRxiv, replace the "Hsieh et al., unpublished" citation (About page, README, CITATION.cff) with the preprint and its DOI.
 - [ ] Tidy the formatting of two study citations on the study pages.
 - [ ] Keep the public copy of 717 Gene Hub in step with each release.
