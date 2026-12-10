@@ -54,7 +54,8 @@ def allowed(rel: Path) -> bool:
                 # Kalign and FastTree run in the browser as WebAssembly (js/vendor/biowasm/README)
                 or (posix.startswith("js/vendor/biowasm/") and rel.suffix == ".wasm"))
     if parts[0] == "data":
-        return rel.suffix in {".json", ".gz", ".gzb"}
+        return (rel.suffix in {".json", ".gz", ".gzb"}
+                or (posix.startswith("data/coexpr/") and rel.suffix == ".bin"))
     if parts[0] == "downloads":
         # The dissertation's tables, offered on the Downloads page (scripts/publish_downloads.py
         # writes them with their checksums). Tables and their notes only.
