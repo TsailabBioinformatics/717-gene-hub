@@ -46,3 +46,17 @@ export const PLDDT_BANDS = [
   { min: -Infinity, label: 'very low', range: '< 50', color: '#FF7D45' },
 ];
 export const plddtBand = (v) => PLDDT_BANDS.findIndex((b) => v >= b.min);
+
+// Viridis, sampled at 9 stops: the sequential, colourblind-safe ramp the house rules name.
+// The hex values are the published convention, so they are fixed rather than theme tokens.
+export const VIRIDIS = ['#440154', '#472d7b', '#3b528b', '#2c728e', '#21918c',
+  '#28ae80', '#5ec962', '#addc30', '#fde725'];
+/** Colour for t in [0, 1] (clamped), linearly interpolated between the viridis stops. */
+export function viridis(t) {
+  const x = Math.max(0, Math.min(1, Number.isFinite(t) ? t : 0)) * (VIRIDIS.length - 1);
+  const i = Math.min(VIRIDIS.length - 2, Math.floor(x));
+  const f = x - i;
+  const hx = (s) => [1, 3, 5].map((k) => parseInt(s.slice(k, k + 2), 16));
+  const a = hx(VIRIDIS[i]); const b = hx(VIRIDIS[i + 1]);
+  return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',')})`;
+}

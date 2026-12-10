@@ -23,7 +23,7 @@
 // the two are uncorrelated. The HAP1<->HAP2 allele has no shipped r and so shows none.
 import { el } from '../core/dom.js';
 import { getGene, loadExprSamples, loadExprVector } from '../core/data.js';
-import { palette } from '../core/palette.js';
+import { palette, viridis } from '../core/palette.js';
 import { onDispose } from '../core/lifecycle.js';
 
 const MAX_ROWS = 24;
@@ -33,20 +33,9 @@ const PCC_W = 42;
 const STRIP_H = 14;
 const MAX_DPR = 2;
 const TPM_CUTOFF = 1;      // stated in the toggle's own label; see the header note
+const ramp = viridis;
 const short = (id) => id.split('.')[1] || id;
 
-// Viridis, sampled at 9 stops. Sequential and colourblind-safe (dataviz house rule); the
-// hex values are the convention, so they are fixed rather than theme tokens.
-const VIRIDIS = ['#440154', '#472d7b', '#3b528b', '#2c728e', '#21918c',
-                 '#28ae80', '#5ec962', '#addc30', '#fde725'];
-const ramp = (t) => {
-  const x = Math.max(0, Math.min(1, t)) * (VIRIDIS.length - 1);
-  const i = Math.min(VIRIDIS.length - 2, Math.floor(x));
-  const f = x - i;
-  const hx = (s) => [1, 3, 5].map((k) => parseInt(s.slice(k, k + 2), 16));
-  const a = hx(VIRIDIS[i]), b = hx(VIRIDIS[i + 1]);
-  return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',')})`;
-};
 // Diverging, centred on zero, for the correlation strip only -- a correlation has a true
 // zero, which is the one case the house rules allow a diverging ramp.
 const rdbu = (r) => (r >= 0

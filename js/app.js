@@ -22,6 +22,7 @@ import { searchResultsView, whyLabel } from './core/search.js';
 import { renderMap } from './modules/genomemap.js';
 import { pairView } from './modules/pair.js';
 import { karyotypeView } from './modules/karyotype.js';
+import { dotplotView } from './modules/dotplot.js';
 import { familyView } from './modules/family.js';
 import { statusView } from './modules/status.js';
 import { copiesView } from './modules/copies.js';
@@ -223,6 +224,7 @@ route(/^\/$/, async (navigation) => {
     ['#/browse', 'Browse', 'Filter every gene across every data type; export or save the set.'],
     ['#/map', 'Genome map', 'Both haplotypes chromosome by chromosome, down to single genes.'],
     ['#/karyotype', 'Ancestral karyotype', 'Each gene placed on the ancestral eudicot karyotype.'],
+    ['#/dotplot', 'Dot plot', 'HAP1 against HAP2 and against P. trichocarpa, chromosome by chromosome.'],
     ['#/module/expression', 'Expression', `${fmt(e.n_samples)} samples from ${e.n_studies} curated studies.`],
     ['#/module/duplication', 'Duplication', 'Tandem arrays and whole-genome duplication partners.'],
     ['#/module/phylostrat', 'Gene age', 'Phylostrata and the lineage-specific gene set.'],
@@ -883,6 +885,14 @@ route(/^\/karyotype$/, async (navigation) => {
   markNav();
 });
 
+// #/dotplot -- whole-genome dot plots from the syntenic anchors; its state is in the query.
+route(/^\/dotplot$/, async (navigation) => {
+  const { setView, loading } = scopedView(navigation);
+  loading('Loading the syntenic anchors\u2026');
+  setView(await dotplotView());
+  markNav();
+});
+
 // #/family/<gene id> -- the whole descent group, entered from any member. Clicking a member
 // recentres on it, so "steps from here" always means steps from the gene you are looking at.
 route(/^\/family\/(.+)$/, async (id, navigation) => {
@@ -1134,7 +1144,7 @@ route(/^\/study\/(\d+)$/, async (idStr, navigation) => {
   // evidence comes first.
   const nav = document.querySelector('header.top nav');
   // Karyotype is a route, not a module (it has no per-gene card), so it is appended by hand.
-  nav.append(el('a', { href: '#/karyotype' }, 'Karyotype'));
+  nav.append(el('a', { href: '#/karyotype' }, 'Karyotype'), el('a', { href: '#/dotplot' }, 'Dot plot'));
 
   const LAYER_ORDER = ['duplication', 'synteny', 'expression', 'protein', 'phylostrat'];
   const layers = LAYER_ORDER.map(byId).filter((m) => m && m.overview);

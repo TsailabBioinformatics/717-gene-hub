@@ -687,3 +687,24 @@ export const loadContrasts = () => fetchJSON('data/expr/contrasts.json');
 /** One copy-search locus (scripts/patch_copies.py): every copy of a tandem array on both
  *  haplotypes, found in the genome sequence. `manifest.copies.genes` says which genes have one. */
 export const loadCopies = (slug) => fetchJSON(`data/copies/${slug}.json`);
+
+/* ---------- syntenic anchors (GENESPACE), for the dot plot and the block view ---------- */
+/** Genomes, their chromosomes and ID prefixes, and anchor counts per pair. */
+export const loadSyntenyIndex = () => fetchJSON('data/synteny/index.json');
+/** Anchors of one 717 chromosome against one genome, decoded to rows
+ *  {gene, pos, chr, start, end, partner, blk}. Resolves to [] where the pair has none. */
+export async function loadAnchors(hap, genome, chr) {
+  const idx = await loadSyntenyIndex();
+  const pair = idx.pairs[`${hap}/${genome}`];
+  if (!pair || !pair.chrs.includes(chr)) return [];
+  const d = await fetchJSON(`data/synteny/a/${hap}/${genome}/${chr}.json`);
+  const own = idx.genomes[hap].prefix; const other = idx.genomes[genome];
+  const rows = new Array(d.g.length);
+  let pos = 0;
+  for (let i = 0; i < d.g.length; i++) {
+    pos += d.p[i];
+    rows[i] = { gene: own + d.g[i], pos, chr: other.chrs[d.c[i]], start: d.s[i],
+      end: d.s[i] + d.l[i], partner: other.prefix + d.id[i], blk: d.b[i] };
+  }
+  return rows;
+}
