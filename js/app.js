@@ -1144,7 +1144,7 @@ route(/^\/study\/(\d+)$/, async (idStr, navigation) => {
   // evidence comes first.
   const nav = document.querySelector('header.top nav');
   // Karyotype is a route, not a module (it has no per-gene card), so it is appended by hand.
-  nav.append(el('a', { href: '#/karyotype' }, 'Karyotype'), el('a', { href: '#/dotplot' }, 'Dot plot'));
+  nav.append(el('a', { href: '#/karyotype' }, 'Karyotype'));
 
   const LAYER_ORDER = ['duplication', 'synteny', 'expression', 'protein', 'phylostrat'];
   const layers = LAYER_ORDER.map(byId).filter((m) => m && m.overview);

@@ -49,7 +49,9 @@ function inverted(rows, order) {
 
 function geneCard(g) {
   if (!g.chr) return null;
-  const holder = el('div', { class: 'sb-holder' }, el('p', { class: 'muted' }, 'Loading the syntenic anchors…'));
+  // Reserve roughly the drawn height, so the card does not jump the page when the anchors arrive.
+  const holder = el('div', { class: 'sb-holder', style: 'min-height:520px' },
+    el('p', { class: 'muted' }, 'Loading the syntenic anchors…'));
   const card = el('div', { class: 'card', 'data-card': 'synblock' },
     el('h2', {}, 'Syntenic block', el('span', { class: 'tag' }, 'GENESPACE anchors')),
     el('p', { class: 'sub', style: 'margin:0 0 8px' },
@@ -59,6 +61,7 @@ function geneCard(g) {
     holder);
   let started = false;
   const go = () => { if (!started) { started = true; build(g, holder).catch((e) => {
+    holder.style.minHeight = '';
     clear(holder).append(el('p', { class: 'muted' }, 'The syntenic anchors could not be loaded.'));
     console.warn('synblock', e);
   }); } };
@@ -100,6 +103,7 @@ async function build(g, holder) {
   const nWith = rows.filter((r) => r.hits.some((h) => h.gene === g.id)).length;
 
   clear(holder);
+  holder.style.minHeight = '';
   const width = () => Math.max(300, Math.min(Math.floor(holder.clientWidth || 560), 900));
   let current = null;
   const gridHost = el('div', {});

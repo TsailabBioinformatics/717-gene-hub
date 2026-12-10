@@ -54,7 +54,7 @@ export const GENE_SECTIONS = [
     modules: ['duplayers', 'duplication', 'copies', 'dupheatmap'],
     blurb: 'Which events produced this gene, who its copies are, and how they diverged.' },
   { id: 'synteny', label: 'Synteny & position',
-    modules: ['synteny', 'synblock', 'mirror', 'locus'],
+    modules: ['synteny', 'mirror', 'locus', 'synblock'],
     blurb: 'Syntelogs, the same locus on the other haplotype, and the neighborhood.' },
   { id: 'expression', label: 'Expression',
     modules: ['expression', 'plant', 'scrubber'],

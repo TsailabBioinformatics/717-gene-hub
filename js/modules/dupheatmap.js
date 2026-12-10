@@ -23,7 +23,7 @@
 // the two are uncorrelated. The HAP1<->HAP2 allele has no shipped r and so shows none.
 import { el } from '../core/dom.js';
 import { getGene, loadExprSamples, loadExprVector } from '../core/data.js';
-import { palette, viridis } from '../core/palette.js';
+import { palette, viridis, VIRIDIS } from '../core/palette.js';
 import { onDispose } from '../core/lifecycle.js';
 
 const MAX_ROWS = 24;
