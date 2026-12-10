@@ -72,7 +72,9 @@ def allowed_source(rel: Path) -> bool:
     if parts[0] == "data":
         # Current data is JSON, range-addressed gzip-member blobs, and gzip-compressed model
         # buckets.  Add a type deliberately if a future client needs another one.
-        return rel.suffix in {".json", ".gz", ".gzb"}
+        # Co-expression neighbours are one fixed-width binary table read by byte range.
+        return (rel.suffix in {".json", ".gz", ".gzb"}
+                or (posix.startswith("data/coexpr/") and rel.suffix == ".bin"))
     if parts[0] == "downloads":
         # The dissertation's tables, offered on the Downloads page (scripts/publish_downloads.py
         # writes them with their checksums). Tables and their notes only.
