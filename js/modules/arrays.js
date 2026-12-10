@@ -14,6 +14,7 @@ import { browseHref } from '../core/browse.js';
 import { genesIn, matchingRegion, tissueList, tissueN } from '../core/locusfig.js';
 import { chromosomeBrowser } from '../core/locusbrowser.js';
 import { proteinCompare } from '../core/protalign.js';
+import { alignmentCard } from '../core/msa.js';
 import { loadArrayStatus, statusName, STATUS_ORDER } from '../core/relationship.js';
 import { paperTau, paperTop, ageBinName } from '../core/paper.js';
 
@@ -306,6 +307,7 @@ export async function arrayView(aid) {
         + 'this array. The WGD column is the primary call, not the exploratory topology re-check.')),
     divergenceCard(genes),
     proteinCompare(genes, { title: 'Compare two members’ proteins' }),
+    alignmentCard(genes, { title: 'All members: protein alignment and tree', context: 'this array’s members', file: aid }),
     exprCard(genes));
 }
 

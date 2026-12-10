@@ -16,9 +16,16 @@
 // correctly assumes position in a scientific figure means something. So the family is rendered
 // as what the data actually supports: every member, the edge type that FIRST reached it, and
 // how many steps from the focal gene it is. Distance here is graph distance, and it is exact.
+//
+// THE TREE BELOW THE TABLE IS NOT A DRAWING OF THIS GRAPH, and is placed after it on purpose.
+// It is a separate inference, from the members' protein sequences alone (core/msa.js: Kalign
+// then FastTree, run on request), with its own caveats printed beside it: no root, branching
+// order only, local support not bootstrap. It answers a different question ("which proteins
+// are most alike") and can disagree with the edges above, which also use position and dS.
 import { el, fmt } from '../core/dom.js';
 import { getGene, hapLabel } from '../core/data.js';
 import { paperTop } from '../core/paper.js';
+import { alignmentCard } from '../core/msa.js';
 
 let FAMS = null;
 async function loadFamilies() {
@@ -189,7 +196,11 @@ export async function familyView(geneId) {
       el('p', { class: 'muted', style: 'font-size:12px;margin:10px 0 0' },
         'The ', el('a', { href: `#/gene/${focal.id}` }, 'Duplication origins'),
         ' card on the gene page does draw the geometry, for the one hop where every link has a '
-        + 'real dS and a real genomic position.')));
+        + 'real dS and a real genomic position. The tree below is a different thing: it is built '
+        + 'from the proteins alone and says which are most alike, not how the family was reached.')),
+
+    alignmentCard(await Promise.all(rows.map(([id]) => get(id))), {
+      title: 'Protein alignment and tree', context: 'this descent group', focal: focal.id, file: focal.fam }));
 }
 
 export default { id: 'family', label: 'Descent group' };

@@ -790,3 +790,16 @@ table.data.pt-table th.num { text-align: right; }
 .ortho-table td { vertical-align: top; }
 .ortho-ids { display: inline; line-height: 1.7; }
 .ortho-ids a, .ortho-ids > .mono { white-space: nowrap; font-size: 12px; }
+
+/* Protein alignment and tree (js/core/msa.js) */
+.msa-h { font-size: 14px; margin: 14px 0 6px; }
+.msa-tree-wrap { max-height: 70vh; overflow: auto; }
+.msa-tree .msa-edge { stroke: var(--ink-2); stroke-width: 1.3; }
+.msa-tree .msa-dots { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
+.msa-tree .msa-leaf { font-family: var(--mono); font-size: 12px; fill: var(--ink); }
+.msa-tree .msa-leaf.hap1 { fill: var(--hap1); }
+.msa-tree .msa-leaf.hap2 { fill: var(--hap2); }
+.msa-tree .msa-leaf.focal { font-weight: 700; text-decoration: underline; }
+.msa-tree .msa-sup { font-size: 9.5px; fill: var(--ink-3); }
+.msa-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.msa-pre { max-height: 420px; overflow: auto; font-size: 11.5px; }
