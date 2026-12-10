@@ -9,6 +9,16 @@ lives in the `VERSION` file, which `build_data.py` stamps into the manifest and
 `scripts/check_version.py` holds equal to `CITATION.cff` and to the newest versioned
 heading here. Unversioned headings are skipped by that check by design.
 
+## Protein comparison on allele pair and tandem array pages
+
+Site only. A new card aligns two proteins in the browser (`js/core/protalign.js`): on the allele
+pair page the HAP1 and HAP2 alleles, on a tandem array page any two members picked from two
+menus. Affine-gap dynamic programming with BLOSUM62, gap open 11, extend 1, whole proteins
+(global) or best matching stretch (local); proteins over 25 million matrix cells together are
+aligned locally and only on request. The aligner is the JavaScript path of the tandem criteria
+explorer; its scores matched Biopython's PairwiseAligner on 80 of 80 test pairs (40 global,
+40 local). Proteins come from the same sequence files as the Sequences card, so no new data.
+
 ## Study cards, merged leaf, arrow-shaped genes, drag to pan, header title
 
 Site only. The study list under the gene-page sample grid is replaced by a card shown on hover

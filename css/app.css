@@ -777,3 +777,11 @@ table.data.pt-table th.num { text-align: right; }
 @media (max-width: 640px) { table.data.pt-table td, table.data.pt-table th { font-size: 13px; } }
 .lfc-head.lfc-tpm { font: 600 11.5px var(--mono); color: var(--ink-3); }
 @media (max-width: 640px) { .lfc-rows .lfc-tpm:not(.lfc-head)::after { content: ' TPM, control \2192  treated'; color: var(--ink-3); font-family: inherit; } }
+
+/* Protein comparison (allele pair and tandem array pages) */
+.protcmp-controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 4px 0 10px; }
+.protcmp-controls select { font: inherit; max-width: 100%; }
+.protcmp-mode { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.protcmp-mode .btn[aria-pressed="true"] { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--panel); }
+.protcmp-pre { max-height: 420px; }
+.protcmp-sum { margin: 0 0 8px; font-size: 15px; }

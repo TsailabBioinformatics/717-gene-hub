@@ -19,6 +19,7 @@ import { paperTau, paperTop, ageBinName } from '../core/paper.js';
 import { linkHub, brush, baselineSel, designGrid } from '../core/designmap.js';
 import { svgEl, genesIn, tileRecord, matchingRegion, tissueList, tissueN } from '../core/locusfig.js';
 import { chromosomeBrowser } from '../core/locusbrowser.js';
+import { proteinCompare } from '../core/protalign.js';
 
 const pct = (x) => `${(x * 100).toFixed(0)}%`;
 // Three significant figures: a dS from one gene pair does not carry four decimals of meaning.
@@ -369,6 +370,8 @@ export async function pairView(id) {
     el('div', { class: 'card' },
       el('h2', {}, 'The locus on both haplotypes', el('span', { class: 'tag' }, 'drag to move')),
       locus),
+
+    proteinCompare([a, b], { title: 'Proteins, allele against allele' }),
 
     el('div', { class: 'card' },
       el('h2', {}, 'Side by side', el('span', { class: 'tag' }, 'rows that differ are marked')),

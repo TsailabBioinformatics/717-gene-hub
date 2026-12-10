@@ -5,6 +5,7 @@ import { el } from '../core/dom.js';
 
 const RELEASES = [
   ['0.22.1', '2026-10-17', 'Study labels, read counts and expression statistics', [
+    'Allele pair pages and tandem array pages can align two proteins side by side and report how much of them is identical or similar. On an array page, pick any two members (2026-12-10).',
     'On a gene page, hovering a study number in the \u201cWhere the samples come from\u201d grid shows a small card with the study name, author, year and key facts; clicking keeps it open, and its link opens the study page. The long list under the grid is gone (2026-11-13).',
     'Young leaf, old leaf and whole-leaf samples are now grouped as one leaf wherever samples are grouped by tissue. Study pages keep the original labels (2026-11-13).',
     'On the gene map, genes too small to show exons are drawn as arrow-shaped blocks, so the strand shows at most zooms. Dragging with the mouse or swiping sideways now moves along the chromosome; hold Shift while dragging to zoom (2026-11-13).',
