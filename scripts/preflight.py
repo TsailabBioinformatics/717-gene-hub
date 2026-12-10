@@ -42,6 +42,10 @@ SOURCES = {
     "reference annotation (/work)": [
         roots.path('work', '717Official/annotation/PtremulaxPopulusalbaHAP1_717_v5.1.gene_exons.gff3'),
         roots.path('work', '717Official/annotation/PtremulaxPopulusalbaHAP1_717_v5.1.repeatmasked_assembly_v5.0.gff3')],
+    "all transcripts (Phytozome v5.1)": [
+        roots.path('work', f'717Official/annotation/{c}.{k}.fa')
+        for c in ('PtremulaxPopulusalbaHAP1_717_v5.1', 'PtremulaxPopulusalbaHAP2_716_v5.1')
+        for k in ('transcript', 'cds', 'protein')],
     "cross-species synteny (own GENESPACE run)": [
         roots.path('scratch', 'ms2_genespace/workdir_local_47798208/syntenicHits/Ptrichocarpa_vs_Ptrxalhap1.synHits.txt.gz')],
 }
