@@ -25,9 +25,10 @@ import scrubber from '../modules/scrubber.js';
 import promoter from '../modules/promoter.js';
 import about from '../modules/about.js';
 import sequence from '../modules/sequence.js';
+import coexpr from '../modules/coexpr.js';
 
 export const MODULES = [annotation, sequence, locus, mirror, scrubber, promoter, synteny, phylostrat,
-  duplayers, duplication, copies, dupheatmap, protein, expression, about];
+  duplayers, duplication, copies, dupheatmap, protein, expression, coexpr, about];
 export const byId = (id) => MODULES.find((m) => m.id === id);
 
 // ---------------------------------------------------------------------------------------
@@ -55,7 +56,7 @@ export const GENE_SECTIONS = [
     modules: ['synteny', 'mirror', 'locus'],
     blurb: 'Syntelogs, the same locus on the other haplotype, and the neighborhood.' },
   { id: 'expression', label: 'Expression',
-    modules: ['expression', 'scrubber'],
+    modules: ['expression', 'scrubber', 'coexpr'],
     blurb: 'Where this gene is on, across 652 RNA-seq samples.' },
   { id: 'predicted', label: 'Predicted & indirect',
     modules: ['promoter', 'protein', 'phylostrat'],
@@ -109,6 +110,7 @@ export const CARD_EVIDENCE = {
   'gene-model': [1, 'measured here'],           // RNA-seq junction support
   expression: [1, 'measured here'],             // also the merged Expression card's stamp
   scrubber: [1, 'measured here'],
+  coexpr: [1, 'measured here'],              // correlation over the 717 RNA-seq samples
   promoter: [3, 'predicted'],
   chromatin: [2, 'measured in P. trichocarpa'],
   protein: [3, 'predicted'],

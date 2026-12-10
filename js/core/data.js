@@ -687,3 +687,82 @@ export const loadContrasts = () => fetchJSON('data/expr/contrasts.json');
 /** One copy-search locus (scripts/patch_copies.py): every copy of a tandem array on both
  *  haplotypes, found in the genome sequence. `manifest.copies.genes` says which genes have one. */
 export const loadCopies = (slug) => fetchJSON(`data/copies/${slug}.json`);
+
+/* ---------- gene lists: positions, co-expression, enrichment tables ---------- */
+let _genePos = null;
+/** Gene ID -> position in index/genes.json (the order every positional index shares). */
+export function loadGenePositions() {
+  if (!_genePos) {
+    _genePos = loadGeneIndex().then((ids) => {
+      const m = new Map();
+      ids.forEach((id, i) => m.set(id, i));
+      return { ids, pos: m };
+    });
+  }
+  return _genePos;
+}
+
+/** Raw bytes [off, off+len) of a data file, by Range request. A 206 is required, for the same
+ *  reason as fetchRangeJSON: a host that ignores Range returns the FIRST record, which would
+ *  decode cleanly into another gene's answer. */
+async function fetchRangeBytes(path, off, len) {
+  if (DATA_VERSION === null) await loadManifest();
+  const end = off + len - 1;
+  const r = await fetch(dataURL(path), { headers: { Range: `bytes=${off}-${end}` } });
+  if (r.status !== 206) throw new Error(`${r.status} for a Range request on ${path}`);
+  const range = r.headers.get('Content-Range');
+  if (!range || !range.startsWith(`bytes ${off}-${end}/`)) {
+    throw new Error(`range gave ${range || 'no Content-Range'}, expected bytes ${off}-${end}/…`);
+  }
+  const buf = await r.arrayBuffer();
+  if (buf.byteLength !== len) throw new Error(`range gave ${buf.byteLength} B, expected ${len}`);
+  return buf;
+}
+
+export const loadCoexprMeta = () => fetchJSON('data/coexpr/meta.json');
+
+/** A gene's co-expression neighbours, best first: [{ id, r }], or null when the gene is outside
+ *  the expression rule (meta.rule). One 200-byte range read. */
+export async function loadCoexpr(geneId) {
+  const [meta, gp] = await Promise.all([loadCoexprMeta(), loadGenePositions()]);
+  if (meta.order.count !== gp.ids.length || gp.ids[0] !== meta.order.first
+      || gp.ids[gp.ids.length - 1] !== meta.order.last) {
+    throw new Error('co-expression table and gene index are from different releases');
+  }
+  const i = gp.pos.get(geneId);
+  if (i === undefined) return null;
+  const size = meta.record.bytes_per_gene;
+  const key = `${dataCacheKey('data/coexpr/top50.bin')}#${i}`;
+  if (!cache.has(key)) {
+    const buf = await fetchRangeBytes('data/coexpr/top50.bin', i * size, size);
+    const dv = new DataView(buf);
+    const out = [];
+    for (let k = 0; k < meta.k; k++) {
+      const p = dv.getUint16(k * 4, true);
+      if (p === meta.record.empty_position) break;
+      out.push({ id: gp.ids[p], r: dv.getInt16(k * 4 + 2, true) / 10000 });
+    }
+    cache.set(key, out.length ? out : null);
+  }
+  return cache.get(key);
+}
+
+export const loadEnrichMeta = () => fetchJSON('data/enrich/meta.json');
+
+const _enrich = new Map();
+/** One gene-to-term table, decoded: { terms: [[acc, name, ns]], genes: Int32Array[] } with
+ *  genes aligned to index/genes.json and each gene's term positions ascending. */
+export function loadEnrichTable(key) {
+  if (!_enrich.has(key)) {
+    _enrich.set(key, fetchJSON(`data/enrich/${key}.json`).then((t) => ({
+      terms: t.terms,
+      genes: t.genes.map((d) => {
+        const a = new Int32Array(d.length);
+        let v = 0;
+        for (let k = 0; k < d.length; k++) { v += d[k]; a[k] = v; }
+        return a;
+      }),
+    })));
+  }
+  return _enrich.get(key);
+}

@@ -785,3 +785,18 @@ table.data.pt-table th.num { text-align: right; }
 .protcmp-mode .btn[aria-pressed="true"] { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--panel); }
 .protcmp-pre { max-height: 420px; }
 .protcmp-sum { margin: 0 0 8px; font-size: 15px; }
+
+/* Gene-list page and co-expression card */
+.gl-card { margin-bottom: 16px; }
+.gl-card textarea { width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: 13px;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line-2); border-radius: 6px; padding: 8px; }
+.gl-picker { border: 0; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.gl-picker legend { font-weight: 600; margin-bottom: 4px; }
+.gl-picker label, .gl-controls label { white-space: nowrap; font-size: 13.5px; }
+.gl-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0; }
+.gl-idlist { font-size: 12px; overflow-wrap: anywhere; }
+.gl-genes { font-size: 12px; margin-top: 2px; }
+.gl-genes > summary { cursor: pointer; color: var(--accent-ink); }
+.gl-source { font-size: 12px; margin-top: 12px; }
+.gl-enrich td { vertical-align: top; }
+.coexpr-flag { font-size: 11.5px; color: var(--stamp); }
